@@ -99,7 +99,7 @@ class PodAccessCodesApiTest extends TestCase
     /**
      * Test case for v11SitesSiteIdPodsPodIdAccessCodesPut
      *
-     * Create a new Access Code.
+     * [Feature Validation] Create a new Access Code.
      *
      */
     public function testV11SitesSiteIdPodsPodIdAccessCodesPut()

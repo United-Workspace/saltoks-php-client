@@ -87,7 +87,7 @@ class AccessGroupFloorsApiTest extends TestCase
     /**
      * Test case for v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch
      *
-     * Updates the access group list of floors.
+     * [Feature Validation]Updates the access group list of floors.
      *
      */
     public function testV11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch()

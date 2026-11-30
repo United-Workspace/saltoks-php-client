@@ -6,7 +6,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**v11SitesSiteIdPodsPodIdAccessCodesDelete()**](PodAccessCodesApi.md#v11SitesSiteIdPodsPodIdAccessCodesDelete) | **DELETE** /v1.1/sites/{site_id}/pods/{pod_id}/access_codes | Revoke active access code for the pod |
 | [**v11SitesSiteIdPodsPodIdAccessCodesGet()**](PodAccessCodesApi.md#v11SitesSiteIdPodsPodIdAccessCodesGet) | **GET** /v1.1/sites/{site_id}/pods/{pod_id}/access_codes | Get a list of access codes generated for pod |
-| [**v11SitesSiteIdPodsPodIdAccessCodesPut()**](PodAccessCodesApi.md#v11SitesSiteIdPodsPodIdAccessCodesPut) | **PUT** /v1.1/sites/{site_id}/pods/{pod_id}/access_codes | Create a new Access Code |
+| [**v11SitesSiteIdPodsPodIdAccessCodesPut()**](PodAccessCodesApi.md#v11SitesSiteIdPodsPodIdAccessCodesPut) | **PUT** /v1.1/sites/{site_id}/pods/{pod_id}/access_codes | [Feature Validation] Create a new Access Code |
 
 
 ## `v11SitesSiteIdPodsPodIdAccessCodesDelete()`
@@ -148,9 +148,9 @@ try {
 v11SitesSiteIdPodsPodIdAccessCodesPut($siteId, $podId, $putPodAccessCodeRequest): \SaltoKS\Model\PodAccessCodeResponse
 ```
 
-Create a new Access Code
+[Feature Validation] Create a new Access Code
 
-### Permission authorization - Required: POD_GUEST_INVITE / POD_MANAGE
+### Permission authorization - Required: POD_GUEST_INVITE / POD_MANAGE              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Pods feature.              Make sure to verify beforehand that the subscription package contains the required Pods feature for this endpoint.              For more information, contact your local Salto representative.
 
 ### Example
 

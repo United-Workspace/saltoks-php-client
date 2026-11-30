@@ -60,7 +60,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPITypes = [
         'email' => 'string',
-        'skipUserNotifications' => 'bool'
+        'skipUserNotifications' => 'bool',
+        'invitedByIdentityId' => 'string'
     ];
 
     /**
@@ -72,7 +73,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static $openAPIFormats = [
         'email' => null,
-        'skipUserNotifications' => null
+        'skipUserNotifications' => null,
+        'invitedByIdentityId' => 'uuid'
     ];
 
     /**
@@ -82,7 +84,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
       */
     protected static array $openAPINullables = [
         'email' => false,
-        'skipUserNotifications' => false
+        'skipUserNotifications' => false,
+        'invitedByIdentityId' => true
     ];
 
     /**
@@ -172,7 +175,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $attributeMap = [
         'email' => 'email',
-        'skipUserNotifications' => 'skipUserNotifications'
+        'skipUserNotifications' => 'skipUserNotifications',
+        'invitedByIdentityId' => 'invitedByIdentityId'
     ];
 
     /**
@@ -182,7 +186,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $setters = [
         'email' => 'setEmail',
-        'skipUserNotifications' => 'setSkipUserNotifications'
+        'skipUserNotifications' => 'setSkipUserNotifications',
+        'invitedByIdentityId' => 'setInvitedByIdentityId'
     ];
 
     /**
@@ -192,7 +197,8 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
      */
     protected static $getters = [
         'email' => 'getEmail',
-        'skipUserNotifications' => 'getSkipUserNotifications'
+        'skipUserNotifications' => 'getSkipUserNotifications',
+        'invitedByIdentityId' => 'getInvitedByIdentityId'
     ];
 
     /**
@@ -254,6 +260,7 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
     {
         $this->setIfExists('email', $data ?? [], null);
         $this->setIfExists('skipUserNotifications', $data ?? [], null);
+        $this->setIfExists('invitedByIdentityId', $data ?? [], null);
     }
 
     /**
@@ -348,6 +355,40 @@ class SiteProfileEmailRequest implements ModelInterface, ArrayAccess, \JsonSeria
             throw new \InvalidArgumentException('non-nullable skipUserNotifications cannot be null');
         }
         $this->container['skipUserNotifications'] = $skipUserNotifications;
+
+        return $this;
+    }
+
+    /**
+     * Gets invitedByIdentityId
+     *
+     * @return string|null
+     */
+    public function getInvitedByIdentityId()
+    {
+        return $this->container['invitedByIdentityId'];
+    }
+
+    /**
+     * Sets invitedByIdentityId
+     *
+     * @param string|null $invitedByIdentityId Optional. Identity ID of the user who invited the site profile being added to the site.   When Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.SiteProfileEmailRequest.SkipUserNotifications is false,  the invitation is sent in the inviting user's locale. If no inviting user can be resolved,  or that user has no locale configured, `en-US` is used.  When Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.SiteProfileEmailRequest.SkipUserNotifications is true,  no invitation is sent and this value affects attribution only. The inviting identity is resolved in the following order of precedence; the first value found is used: (1) The identity ID from the authorised request token. (2) The `CLP-Identity-Id` request header. (3) This property.
+     *
+     * @return self
+     */
+    public function setInvitedByIdentityId($invitedByIdentityId)
+    {
+        if (is_null($invitedByIdentityId)) {
+            array_push($this->openAPINullablesSetToNull, 'invitedByIdentityId');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invitedByIdentityId', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['invitedByIdentityId'] = $invitedByIdentityId;
 
         return $this;
     }

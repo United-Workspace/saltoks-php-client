@@ -5,7 +5,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
 | [**v11SitesSiteIdAccessGroupsAccessGroupIdFloorsGet()**](AccessGroupFloorsApi.md#v11SitesSiteIdAccessGroupsAccessGroupIdFloorsGet) | **GET** /v1.1/sites/{site_id}/access_groups/{access_group_id}/floors | Gets the floors associated to the access group |
-| [**v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch()**](AccessGroupFloorsApi.md#v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch) | **PATCH** /v1.1/sites/{site_id}/access_groups/{access_group_id}/floors | Updates the access group list of floors |
+| [**v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch()**](AccessGroupFloorsApi.md#v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch) | **PATCH** /v1.1/sites/{site_id}/access_groups/{access_group_id}/floors | [Feature Validation]Updates the access group list of floors |
 
 
 ## `v11SitesSiteIdAccessGroupsAccessGroupIdFloorsGet()`
@@ -88,7 +88,7 @@ try {
 v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch($siteId, $accessGroupId, $patchAccessGroupFloorsRequest)
 ```
 
-Updates the access group list of floors
+[Feature Validation]Updates the access group list of floors
 
 ### Permission authorization - Required: ACCESSGROUP_MANAGE               ### Subscription Feature Validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Elevator Control feature.              Make sure to verify beforehand that the subscription package contains the required Elevator Control feature for this endpoint.              For more information, contact your local Salto representative.
 

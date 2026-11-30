@@ -75,7 +75,7 @@ class SiteGuestsApiTest extends TestCase
     /**
      * Test case for v12SitesSiteIdGuestsPost
      *
-     * Creates a new guest for a site.
+     * [Feature Validation] Creates a new guest for a site.
      *
      */
     public function testV12SitesSiteIdGuestsPost()

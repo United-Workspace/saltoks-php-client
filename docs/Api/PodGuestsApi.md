@@ -6,7 +6,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | ------------- | ------------- | ------------- |
 | [**v11SitesSiteIdPodsPodIdGuestsIdGet()**](PodGuestsApi.md#v11SitesSiteIdPodsPodIdGuestsIdGet) | **GET** /v1.1/sites/{site_id}/pods/{pod_id}/guests/{id} | Gets information about Pod Guest by id |
 | [**v11SitesSiteIdPodsPodIdGuestsIdPatch()**](PodGuestsApi.md#v11SitesSiteIdPodsPodIdGuestsIdPatch) | **PATCH** /v1.1/sites/{site_id}/pods/{pod_id}/guests/{id} | [Feature Validation] Patch Pod Guest |
-| [**v11SitesSiteIdPodsPodIdGuestsPatch()**](PodGuestsApi.md#v11SitesSiteIdPodsPodIdGuestsPatch) | **PATCH** /v1.1/sites/{site_id}/pods/{pod_id}/guests | Add and Remove Guests from a Pod |
+| [**v11SitesSiteIdPodsPodIdGuestsPatch()**](PodGuestsApi.md#v11SitesSiteIdPodsPodIdGuestsPatch) | **PATCH** /v1.1/sites/{site_id}/pods/{pod_id}/guests | [Feature Validation] Add and Remove Guests from a Pod |
 
 
 ## `v11SitesSiteIdPodsPodIdGuestsIdGet()`
@@ -144,9 +144,9 @@ void (empty response body)
 v11SitesSiteIdPodsPodIdGuestsPatch($siteId, $podId, $patchPodGuestsRequest)
 ```
 
-Add and Remove Guests from a Pod
+[Feature Validation] Add and Remove Guests from a Pod
 
-### Permission authorization - Required: POD_GUEST_INVITE / POD_GUEST_REMOVE / POD_MANAGE
+### Permission authorization - Required: POD_GUEST_INVITE / POD_GUEST_REMOVE / POD_MANAGE              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Pods feature.              Make sure to verify beforehand that the subscription package contains the required Pods feature for this endpoint.              For more information, contact your local Salto representative.
 
 ### Example
 

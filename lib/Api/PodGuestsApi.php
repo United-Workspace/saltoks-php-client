@@ -836,7 +836,7 @@ class PodGuestsApi
     /**
      * Operation v11SitesSiteIdPodsPodIdGuestsPatch
      *
-     * Add and Remove Guests from a Pod
+     * [Feature Validation] Add and Remove Guests from a Pod
      *
      * @param  string $siteId Id of the Site (required)
      * @param  string $podId Id of the Pod in the Site (required)
@@ -855,7 +855,7 @@ class PodGuestsApi
     /**
      * Operation v11SitesSiteIdPodsPodIdGuestsPatchWithHttpInfo
      *
-     * Add and Remove Guests from a Pod
+     * [Feature Validation] Add and Remove Guests from a Pod
      *
      * @param  string $siteId Id of the Site (required)
      * @param  string $podId Id of the Pod in the Site (required)
@@ -946,7 +946,7 @@ class PodGuestsApi
     /**
      * Operation v11SitesSiteIdPodsPodIdGuestsPatchAsync
      *
-     * Add and Remove Guests from a Pod
+     * [Feature Validation] Add and Remove Guests from a Pod
      *
      * @param  string $siteId Id of the Site (required)
      * @param  string $podId Id of the Pod in the Site (required)
@@ -969,7 +969,7 @@ class PodGuestsApi
     /**
      * Operation v11SitesSiteIdPodsPodIdGuestsPatchAsyncWithHttpInfo
      *
-     * Add and Remove Guests from a Pod
+     * [Feature Validation] Add and Remove Guests from a Pod
      *
      * @param  string $siteId Id of the Site (required)
      * @param  string $podId Id of the Pod in the Site (required)

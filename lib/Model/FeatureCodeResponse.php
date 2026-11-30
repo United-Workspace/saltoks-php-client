@@ -75,6 +75,8 @@ class FeatureCodeResponse
 
     public const CUSTOM_ROLES = 'custom_roles';
 
+    public const SITE_GUESTS = 'site_guests';
+
     /**
      * Gets allowable values of the enum
      * @return string[]
@@ -97,7 +99,8 @@ class FeatureCodeResponse
             self::FACE_RECOGNITION,
             self::CUSTOM_PIN,
             self::ACTIVITY_LOG,
-            self::CUSTOM_ROLES
+            self::CUSTOM_ROLES,
+            self::SITE_GUESTS
         ];
     }
 }

@@ -586,7 +586,7 @@ class AccessGroupFloorsApi
     /**
      * Operation v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatch
      *
-     * Updates the access group list of floors
+     * [Feature Validation]Updates the access group list of floors
      *
      * @param  string $siteId Id of the site (required)
      * @param  string $accessGroupId Id of the access group (required)
@@ -605,7 +605,7 @@ class AccessGroupFloorsApi
     /**
      * Operation v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatchWithHttpInfo
      *
-     * Updates the access group list of floors
+     * [Feature Validation]Updates the access group list of floors
      *
      * @param  string $siteId Id of the site (required)
      * @param  string $accessGroupId Id of the access group (required)
@@ -696,7 +696,7 @@ class AccessGroupFloorsApi
     /**
      * Operation v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatchAsync
      *
-     * Updates the access group list of floors
+     * [Feature Validation]Updates the access group list of floors
      *
      * @param  string $siteId Id of the site (required)
      * @param  string $accessGroupId Id of the access group (required)
@@ -719,7 +719,7 @@ class AccessGroupFloorsApi
     /**
      * Operation v11SitesSiteIdAccessGroupsAccessGroupIdFloorsPatchAsyncWithHttpInfo
      *
-     * Updates the access group list of floors
+     * [Feature Validation]Updates the access group list of floors
      *
      * @param  string $siteId Id of the site (required)
      * @param  string $accessGroupId Id of the access group (required)

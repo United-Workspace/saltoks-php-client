@@ -97,4 +97,13 @@ class SiteProfileEmailRequestTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "invitedByIdentityId"
+     */
+    public function testPropertyInvitedByIdentityId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }
