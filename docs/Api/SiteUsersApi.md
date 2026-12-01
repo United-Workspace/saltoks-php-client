@@ -416,7 +416,7 @@ v12SitesSiteIdUsersIdSubscriptionPatch($siteId, $id, $patchSiteUserSubscriptionR
 
 Edit a site user's subscription state by id
 
-### Permission authorization - Required: SUBSCRIPTION_MANAGE
+### Site guest subscription validation Applies when subscribing a suspended site guest, i.e. a site user with an expiry date. - 400: the Site Guest feature is not enabled for the site, or the site guest limit is reached              ### Permission authorization - Required: SUBSCRIPTION_MANAGE
 
 ### Example
 
@@ -602,7 +602,7 @@ v12SitesSiteIdUsersSiteUserIdPatch($siteId, $siteUserId, $patchSiteUserRequest):
 
 Edit a site user by id if the current user has permissions
 
-### Permission authorization - Required: USER_EDIT / SITE_PROFILES_EDIT (USER_OVERRIDE_PRIVACY_MANAGE when setting override_privacy_mode)
+### Site guest expiry validation Applies only when expires_at is provided. The site user must be a site guest, i.e. have the site_guest role and no email address. - 400: expires_at is in the past - 400: the user is not a site guest - 400: the Site Guest feature is not enabled for the site - 400: expires_at is set to a future date while the site guest limit is reached. An unsubscribed or expired site guest needs a free slot, an already active site guest does not              ### Permission authorization - Required: USER_EDIT / SITE_PROFILES_EDIT (USER_OVERRIDE_PRIVACY_MANAGE when setting override_privacy_mode)
 
 ### Example
 

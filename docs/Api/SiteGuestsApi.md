@@ -4,7 +4,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**v12SitesSiteIdGuestsPost()**](SiteGuestsApi.md#v12SitesSiteIdGuestsPost) | **POST** /v1.2/sites/{site_id}/guests | Creates a new guest for a site |
+| [**v12SitesSiteIdGuestsPost()**](SiteGuestsApi.md#v12SitesSiteIdGuestsPost) | **POST** /v1.2/sites/{site_id}/guests | [Feature Validation] Creates a new guest for a site |
 
 
 ## `v12SitesSiteIdGuestsPost()`
@@ -13,9 +13,9 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 v12SitesSiteIdGuestsPost($siteId, $postSiteGuestRequest): \SaltoKS\Model\SiteUserResponse
 ```
 
-Creates a new guest for a site
+[Feature Validation] Creates a new guest for a site
 
-### Permission authorization - Required: USER_CREATE / SITE_PROFILES_EDIT
+Requires the Site Guest feature to be enabled for the site. Guests are created with the site_guest role and an expiry date. Expired and unsubscribed guests do not count towards the site guest limit. ### Permission authorization - Required: USER_CREATE / SITE_PROFILES_EDIT              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Site Guest feature.              Make sure to verify beforehand that the subscription package contains the required Site Guest feature for this endpoint.              For more information, contact your local Salto representative.
 
 ### Example
 

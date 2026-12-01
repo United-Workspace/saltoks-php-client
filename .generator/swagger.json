@@ -155,7 +155,7 @@
         "tags": [
           "AccessGroupFloors"
         ],
-        "summary": "Updates the access group list of floors",
+        "summary": "[Feature Validation]Updates the access group list of floors",
         "description": "### Permission authorization\n- Required: ACCESSGROUP_MANAGE\n            \n ### Subscription Feature Validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Elevator Control feature.\n            \nMake sure to verify beforehand that the subscription package contains the required Elevator Control feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
@@ -11888,8 +11888,8 @@
         "tags": [
           "PodAccessCodes"
         ],
-        "summary": "Create a new Access Code",
-        "description": "### Permission authorization\n- Required: POD_GUEST_INVITE / POD_MANAGE",
+        "summary": "[Feature Validation] Create a new Access Code",
+        "description": "### Permission authorization\n- Required: POD_GUEST_INVITE / POD_MANAGE\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Pods feature.\n            \nMake sure to verify beforehand that the subscription package contains the required Pods feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
             "name": "site_id",
@@ -13086,8 +13086,8 @@
         "tags": [
           "PodGuests"
         ],
-        "summary": "Add and Remove Guests from a Pod",
-        "description": "### Permission authorization\n- Required: POD_GUEST_INVITE / POD_GUEST_REMOVE / POD_MANAGE",
+        "summary": "[Feature Validation] Add and Remove Guests from a Pod",
+        "description": "### Permission authorization\n- Required: POD_GUEST_INVITE / POD_GUEST_REMOVE / POD_MANAGE\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Pods feature.\n            \nMake sure to verify beforehand that the subscription package contains the required Pods feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
             "name": "site_id",
@@ -15532,8 +15532,8 @@
         "tags": [
           "SiteGuests"
         ],
-        "summary": "Creates a new guest for a site",
-        "description": "### Permission authorization\n- Required: USER_CREATE / SITE_PROFILES_EDIT",
+        "summary": "[Feature Validation] Creates a new guest for a site",
+        "description": "Requires the Site Guest feature to be enabled for the site. Guests are created with the site_guest role and an expiry date.\nExpired and unsubscribed guests do not count towards the site guest limit.\n### Permission authorization\n- Required: USER_CREATE / SITE_PROFILES_EDIT\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the Site Guest feature.\n            \nMake sure to verify beforehand that the subscription package contains the required Site Guest feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
             "name": "site_id",
@@ -16544,7 +16544,7 @@
           "SiteUserAccessCodes"
         ],
         "summary": "Creates or recreates an access code for a site user without email",
-        "description": "### Permission authorization\n- Required: SITE_PROFILES_EDIT",
+        "description": "Only site guests can receive an access code. The site user must not be expired.\n            \n### Permission authorization\n- Required: SITE_PROFILES_EDIT",
         "parameters": [
           {
             "name": "site_id",
@@ -17685,7 +17685,7 @@
           "SiteUsers"
         ],
         "summary": "Edit a site user by id if the current user has permissions",
-        "description": "### Permission authorization\n- Required: USER_EDIT / SITE_PROFILES_EDIT (USER_OVERRIDE_PRIVACY_MANAGE when setting override_privacy_mode)",
+        "description": "### Site guest expiry validation\nApplies only when expires_at is provided. The site user must be a site guest, i.e. have the site_guest role and no email address.\n- 400: expires_at is in the past\n- 400: the user is not a site guest\n- 400: the Site Guest feature is not enabled for the site\n- 400: expires_at is set to a future date while the site guest limit is reached. An unsubscribed or expired site guest needs a free slot, an already active site guest does not\n            \n### Permission authorization\n- Required: USER_EDIT / SITE_PROFILES_EDIT (USER_OVERRIDE_PRIVACY_MANAGE when setting override_privacy_mode)",
         "parameters": [
           {
             "name": "site_id",
@@ -17911,7 +17911,7 @@
           "SiteUsers"
         ],
         "summary": "Edit a site user's subscription state by id",
-        "description": "### Permission authorization\n- Required: SUBSCRIPTION_MANAGE",
+        "description": "### Site guest subscription validation\nApplies when subscribing a suspended site guest, i.e. a site user with an expiry date.\n- 400: the Site Guest feature is not enabled for the site, or the site guest limit is reached\n            \n### Permission authorization\n- Required: SUBSCRIPTION_MANAGE",
         "parameters": [
           {
             "name": "site_id",
@@ -23925,7 +23925,8 @@
           "face_recognition",
           "custom_pin",
           "activity_log",
-          "custom_roles"
+          "custom_roles",
+          "site_guests"
         ],
         "type": "string"
       },
@@ -26776,7 +26777,7 @@
           },
           "expires_at": {
             "type": "string",
-            "description": "Date and time at which the user's access to the site expires.",
+            "description": "Date and time at which the user's access to the site expires. Only applicable to site guests (site_guest role, no email),\nrequires the Site Guest feature, and must be a future date/time when set.",
             "format": "date-time",
             "nullable": true
           },
@@ -28824,6 +28825,12 @@
             "description": "Site Profile Expiration Date\r\n\nSets expiration date for the Site Profile.\r\nAfter which the profile might get blocked, unsubscribed, lose access, etc, depending on the product",
             "format": "date-time",
             "nullable": true
+          },
+          "invitedByIdentityId": {
+            "type": "string",
+            "description": "Optional. Identity ID of the user who invited the site profile being added to the site.\r\n\nWhen Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.PutSiteUserProfileRequest.SkipUserNotifications is false,\r\nthe invitation is sent in the inviting user's locale. If no inviting user can be resolved,\r\nor that user has no locale configured, `en-US` is used.\r\nWhen Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.PutSiteUserProfileRequest.SkipUserNotifications is true,\r\nno invitation is sent and this value affects attribution only.\nThe inviting identity is resolved in the following order of precedence; the first value found is used:\n(1) The identity ID from the authorised request token.\n(2) The `CLP-Identity-Id` request header.\n(3) This property.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,
@@ -29458,6 +29465,12 @@
           "skipUserNotifications": {
             "type": "boolean",
             "description": "Indicates if the user, if created, should receive IDS notification"
+          },
+          "invitedByIdentityId": {
+            "type": "string",
+            "description": "Optional. Identity ID of the user who invited the site profile being added to the site.\r\n\nWhen Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.SiteProfileEmailRequest.SkipUserNotifications is false,\r\nthe invitation is sent in the inviting user's locale. If no inviting user can be resolved,\r\nor that user has no locale configured, `en-US` is used.\r\nWhen Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.SiteProfileEmailRequest.SkipUserNotifications is true,\r\nno invitation is sent and this value affects attribution only.\nThe inviting identity is resolved in the following order of precedence; the first value found is used:\n(1) The identity ID from the authorised request token.\n(2) The `CLP-Identity-Id` request header.\n(3) This property.",
+            "format": "uuid",
+            "nullable": true
           }
         },
         "additionalProperties": false,

@@ -99,7 +99,7 @@ class PodGuestsApiTest extends TestCase
     /**
      * Test case for v11SitesSiteIdPodsPodIdGuestsPatch
      *
-     * Add and Remove Guests from a Pod.
+     * [Feature Validation] Add and Remove Guests from a Pod.
      *
      */
     public function testV11SitesSiteIdPodsPodIdGuestsPatch()

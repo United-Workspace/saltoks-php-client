@@ -842,7 +842,7 @@ class PodAccessCodesApi
     /**
      * Operation v11SitesSiteIdPodsPodIdAccessCodesPut
      *
-     * Create a new Access Code
+     * [Feature Validation] Create a new Access Code
      *
      * @param  string $siteId Id of the site to create the Pod in (required)
      * @param  string $podId Id of the pod (required)
@@ -862,7 +862,7 @@ class PodAccessCodesApi
     /**
      * Operation v11SitesSiteIdPodsPodIdAccessCodesPutWithHttpInfo
      *
-     * Create a new Access Code
+     * [Feature Validation] Create a new Access Code
      *
      * @param  string $siteId Id of the site to create the Pod in (required)
      * @param  string $podId Id of the pod (required)
@@ -1019,7 +1019,7 @@ class PodAccessCodesApi
     /**
      * Operation v11SitesSiteIdPodsPodIdAccessCodesPutAsync
      *
-     * Create a new Access Code
+     * [Feature Validation] Create a new Access Code
      *
      * @param  string $siteId Id of the site to create the Pod in (required)
      * @param  string $podId Id of the pod (required)
@@ -1042,7 +1042,7 @@ class PodAccessCodesApi
     /**
      * Operation v11SitesSiteIdPodsPodIdAccessCodesPutAsyncWithHttpInfo
      *
-     * Create a new Access Code
+     * [Feature Validation] Create a new Access Code
      *
      * @param  string $siteId Id of the site to create the Pod in (required)
      * @param  string $podId Id of the pod (required)

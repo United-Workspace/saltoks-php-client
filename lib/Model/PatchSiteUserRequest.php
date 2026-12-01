@@ -768,7 +768,7 @@ class PatchSiteUserRequest implements ModelInterface, ArrayAccess, \JsonSerializ
     /**
      * Sets expiresAt
      *
-     * @param \DateTime|null $expiresAt Date and time at which the user's access to the site expires.
+     * @param \DateTime|null $expiresAt Date and time at which the user's access to the site expires. Only applicable to site guests (site_guest role, no email), requires the Site Guest feature, and must be a future date/time when set.
      *
      * @return self
      */

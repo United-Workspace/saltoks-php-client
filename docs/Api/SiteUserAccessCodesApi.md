@@ -88,7 +88,7 @@ v12SitesSiteIdUsersSiteUserIdAccessCodesPut($siteId, $siteUserId, $putSiteUserAc
 
 Creates or recreates an access code for a site user without email
 
-### Permission authorization - Required: SITE_PROFILES_EDIT
+Only site guests can receive an access code. The site user must not be expired.              ### Permission authorization - Required: SITE_PROFILES_EDIT
 
 ### Example
 

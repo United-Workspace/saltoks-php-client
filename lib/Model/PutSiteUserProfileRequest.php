@@ -65,7 +65,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => 'string',
         'phone' => 'string',
         'skipUserNotifications' => 'bool',
-        'expiresAt' => '\DateTime'
+        'expiresAt' => '\DateTime',
+        'invitedByIdentityId' => 'string'
     ];
 
     /**
@@ -82,7 +83,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => null,
         'phone' => null,
         'skipUserNotifications' => null,
-        'expiresAt' => 'date-time'
+        'expiresAt' => 'date-time',
+        'invitedByIdentityId' => 'uuid'
     ];
 
     /**
@@ -97,7 +99,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => true,
         'phone' => true,
         'skipUserNotifications' => false,
-        'expiresAt' => true
+        'expiresAt' => true,
+        'invitedByIdentityId' => true
     ];
 
     /**
@@ -192,7 +195,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => 'alias',
         'phone' => 'phone',
         'skipUserNotifications' => 'skipUserNotifications',
-        'expiresAt' => 'expiresAt'
+        'expiresAt' => 'expiresAt',
+        'invitedByIdentityId' => 'invitedByIdentityId'
     ];
 
     /**
@@ -207,7 +211,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => 'setAlias',
         'phone' => 'setPhone',
         'skipUserNotifications' => 'setSkipUserNotifications',
-        'expiresAt' => 'setExpiresAt'
+        'expiresAt' => 'setExpiresAt',
+        'invitedByIdentityId' => 'setInvitedByIdentityId'
     ];
 
     /**
@@ -222,7 +227,8 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         'alias' => 'getAlias',
         'phone' => 'getPhone',
         'skipUserNotifications' => 'getSkipUserNotifications',
-        'expiresAt' => 'getExpiresAt'
+        'expiresAt' => 'getExpiresAt',
+        'invitedByIdentityId' => 'getInvitedByIdentityId'
     ];
 
     /**
@@ -289,6 +295,7 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
         $this->setIfExists('phone', $data ?? [], null);
         $this->setIfExists('skipUserNotifications', $data ?? [], null);
         $this->setIfExists('expiresAt', $data ?? [], null);
+        $this->setIfExists('invitedByIdentityId', $data ?? [], null);
     }
 
     /**
@@ -553,6 +560,40 @@ class PutSiteUserProfileRequest implements ModelInterface, ArrayAccess, \JsonSer
             }
         }
         $this->container['expiresAt'] = $expiresAt;
+
+        return $this;
+    }
+
+    /**
+     * Gets invitedByIdentityId
+     *
+     * @return string|null
+     */
+    public function getInvitedByIdentityId()
+    {
+        return $this->container['invitedByIdentityId'];
+    }
+
+    /**
+     * Sets invitedByIdentityId
+     *
+     * @param string|null $invitedByIdentityId Optional. Identity ID of the user who invited the site profile being added to the site.   When Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.PutSiteUserProfileRequest.SkipUserNotifications is false,  the invitation is sent in the inviting user's locale. If no inviting user can be resolved,  or that user has no locale configured, `en-US` is used.  When Cws.Api.Profiles.Web.Endpoints.SiteProfiles.Requests.PutSiteUserProfileRequest.SkipUserNotifications is true,  no invitation is sent and this value affects attribution only. The inviting identity is resolved in the following order of precedence; the first value found is used: (1) The identity ID from the authorised request token. (2) The `CLP-Identity-Id` request header. (3) This property.
+     *
+     * @return self
+     */
+    public function setInvitedByIdentityId($invitedByIdentityId)
+    {
+        if (is_null($invitedByIdentityId)) {
+            array_push($this->openAPINullablesSetToNull, 'invitedByIdentityId');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('invitedByIdentityId', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['invitedByIdentityId'] = $invitedByIdentityId;
 
         return $this;
     }

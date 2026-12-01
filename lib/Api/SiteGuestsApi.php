@@ -131,7 +131,7 @@ class SiteGuestsApi
     /**
      * Operation v12SitesSiteIdGuestsPost
      *
-     * Creates a new guest for a site
+     * [Feature Validation] Creates a new guest for a site
      *
      * @param  string $siteId site id (required)
      * @param  \SaltoKS\Model\PostSiteGuestRequest|null $postSiteGuestRequest guest creation request (optional)
@@ -150,7 +150,7 @@ class SiteGuestsApi
     /**
      * Operation v12SitesSiteIdGuestsPostWithHttpInfo
      *
-     * Creates a new guest for a site
+     * [Feature Validation] Creates a new guest for a site
      *
      * @param  string $siteId site id (required)
      * @param  \SaltoKS\Model\PostSiteGuestRequest|null $postSiteGuestRequest guest creation request (optional)
@@ -292,7 +292,7 @@ class SiteGuestsApi
     /**
      * Operation v12SitesSiteIdGuestsPostAsync
      *
-     * Creates a new guest for a site
+     * [Feature Validation] Creates a new guest for a site
      *
      * @param  string $siteId site id (required)
      * @param  \SaltoKS\Model\PostSiteGuestRequest|null $postSiteGuestRequest guest creation request (optional)
@@ -314,7 +314,7 @@ class SiteGuestsApi
     /**
      * Operation v12SitesSiteIdGuestsPostAsyncWithHttpInfo
      *
-     * Creates a new guest for a site
+     * [Feature Validation] Creates a new guest for a site
      *
      * @param  string $siteId site id (required)
      * @param  \SaltoKS\Model\PostSiteGuestRequest|null $postSiteGuestRequest guest creation request (optional)
