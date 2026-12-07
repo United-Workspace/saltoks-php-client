@@ -85,6 +85,18 @@ class MeApiTest extends TestCase
     }
 
     /**
+     * Test case for v12MeLocksGet
+     *
+     * Returns list of all locks that a user has access to under a specific tenant.
+     *
+     */
+    public function testV12MeLocksGet()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test case for v12MeSiteIdActivatedIqsGet
      *
      * Returns list of activated Iqs of current user.

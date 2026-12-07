@@ -192,6 +192,7 @@ Class | Method | HTTP request | Description
 *LocksApi* | [**v12SitesSiteIdLocksPost**](docs/Api/LocksApi.md#v12sitessiteidlockspost) | **POST** /v1.2/sites/{site_id}/locks | Adds a new lock to the site
 *LocksAccessGroupsApi* | [**v12SitesSiteIdLocksLockIdAccessGroupsGet**](docs/Api/LocksAccessGroupsApi.md#v12sitessiteidlockslockidaccessgroupsget) | **GET** /v1.2/sites/{site_id}/locks/{lock_id}/access_groups | Returns the list of access groups by lock id
 *MeApi* | [**v12MeGet**](docs/Api/MeApi.md#v12meget) | **GET** /v1.2/me | Get the user&#39;s own information
+*MeApi* | [**v12MeLocksGet**](docs/Api/MeApi.md#v12melocksget) | **GET** /v1.2/me/locks | Returns list of all locks that a user has access to under a specific tenant
 *MeApi* | [**v12MeSiteIdActivatedIqsGet**](docs/Api/MeApi.md#v12mesiteidactivatediqsget) | **GET** /v1.2/me/{site_id}/activated_iqs | Returns list of activated Iqs of current user
 *MeDevicesApi* | [**v12MeDevicesGet**](docs/Api/MeDevicesApi.md#v12medevicesget) | **GET** /v1.2/me/devices | Gets the list of devices for the current user
 *MeDevicesApi* | [**v12MeDevicesIdCertificatePut**](docs/Api/MeDevicesApi.md#v12medevicesidcertificateput) | **PUT** /v1.2/me/devices/{id}/certificate | Replaces the existing certificate for the existing user&#39;s device
@@ -445,6 +446,8 @@ Class | Method | HTTP request | Description
 - [MKeyDetailsResponse](docs/Model/MKeyDetailsResponse.md)
 - [MKeyResponse](docs/Model/MKeyResponse.md)
 - [ManagedSiteResponse](docs/Model/ManagedSiteResponse.md)
+- [MeLocksResponse](docs/Model/MeLocksResponse.md)
+- [MeLocksResponsePagedResponse](docs/Model/MeLocksResponsePagedResponse.md)
 - [MeResponse](docs/Model/MeResponse.md)
 - [MeSiteProfileResponse](docs/Model/MeSiteProfileResponse.md)
 - [MetadataResponse](docs/Model/MetadataResponse.md)
