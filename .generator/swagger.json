@@ -10979,6 +10979,109 @@
         }
       }
     },
+    "/v1.2/me/locks": {
+      "get": {
+        "tags": [
+          "Me"
+        ],
+        "summary": "Returns list of all locks that a user has access to under a specific tenant",
+        "description": "### Permission authorization\n- Required: None",
+        "parameters": [
+          {
+            "name": "$filter",
+            "in": "query",
+            "description": "Filter the results using OData syntax.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$orderby",
+            "in": "query",
+            "description": "Order the results using OData syntax.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "$skip",
+            "in": "query",
+            "description": "The number of results to skip.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$top",
+            "in": "query",
+            "description": "The number of results to return.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "$count",
+            "in": "query",
+            "description": "Counts the total number of results.",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MeLocksResponsePagedResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1.2/me/devices": {
       "get": {
         "tags": [
@@ -25684,6 +25787,59 @@
             "type": "string",
             "description": "Indicates the retention time set for entries",
             "format": "date-span"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MeLocksResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the lock",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string",
+            "description": "Customer reference of the lock",
+            "nullable": true
+          },
+          "mac": {
+            "type": "string",
+            "description": "Mac address of the lock / Device ID",
+            "nullable": true
+          },
+          "locked_state": {
+            "$ref": "#/components/schemas/LockState"
+          },
+          "lock_type": {
+            "$ref": "#/components/schemas/LockType"
+          },
+          "online": {
+            "type": "boolean",
+            "description": "Indicates if the lock is online"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MeLocksResponsePagedResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MeLocksResponse"
+            },
+            "nullable": true
+          },
+          "next_page_link": {
+            "type": "string",
+            "nullable": true
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "nullable": true
           }
         },
         "additionalProperties": false
