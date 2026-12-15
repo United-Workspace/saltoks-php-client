@@ -63,6 +63,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         'periodCron' => 'string',
         'sftpAddress' => 'string',
         'sftpUser' => 'string',
+        'hostKeyFingerprint' => 'string',
+        'remoteDirectory' => 'string',
+        'files' => '\SaltoKS\Model\SftpFileDefinitionRequest[]',
         'defaultProductRoleCode' => 'string',
         'rolesMappings' => '\SaltoKS\Model\RoleMappingRequest[]'
     ];
@@ -79,6 +82,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         'periodCron' => null,
         'sftpAddress' => null,
         'sftpUser' => null,
+        'hostKeyFingerprint' => null,
+        'remoteDirectory' => null,
+        'files' => null,
         'defaultProductRoleCode' => null,
         'rolesMappings' => null
     ];
@@ -90,9 +96,12 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
       */
     protected static array $openAPINullables = [
         'processingFlavor' => false,
-        'periodCron' => false,
+        'periodCron' => true,
         'sftpAddress' => false,
         'sftpUser' => false,
+        'hostKeyFingerprint' => false,
+        'remoteDirectory' => true,
+        'files' => false,
         'defaultProductRoleCode' => true,
         'rolesMappings' => false
     ];
@@ -187,6 +196,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         'periodCron' => 'periodCron',
         'sftpAddress' => 'sftpAddress',
         'sftpUser' => 'sftpUser',
+        'hostKeyFingerprint' => 'hostKeyFingerprint',
+        'remoteDirectory' => 'remoteDirectory',
+        'files' => 'files',
         'defaultProductRoleCode' => 'defaultProductRoleCode',
         'rolesMappings' => 'rolesMappings'
     ];
@@ -201,6 +213,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         'periodCron' => 'setPeriodCron',
         'sftpAddress' => 'setSftpAddress',
         'sftpUser' => 'setSftpUser',
+        'hostKeyFingerprint' => 'setHostKeyFingerprint',
+        'remoteDirectory' => 'setRemoteDirectory',
+        'files' => 'setFiles',
         'defaultProductRoleCode' => 'setDefaultProductRoleCode',
         'rolesMappings' => 'setRolesMappings'
     ];
@@ -215,6 +230,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         'periodCron' => 'getPeriodCron',
         'sftpAddress' => 'getSftpAddress',
         'sftpUser' => 'getSftpUser',
+        'hostKeyFingerprint' => 'getHostKeyFingerprint',
+        'remoteDirectory' => 'getRemoteDirectory',
+        'files' => 'getFiles',
         'defaultProductRoleCode' => 'getDefaultProductRoleCode',
         'rolesMappings' => 'getRolesMappings'
     ];
@@ -280,6 +298,9 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         $this->setIfExists('periodCron', $data ?? [], null);
         $this->setIfExists('sftpAddress', $data ?? [], null);
         $this->setIfExists('sftpUser', $data ?? [], null);
+        $this->setIfExists('hostKeyFingerprint', $data ?? [], null);
+        $this->setIfExists('remoteDirectory', $data ?? [], null);
+        $this->setIfExists('files', $data ?? [], null);
         $this->setIfExists('defaultProductRoleCode', $data ?? [], null);
         $this->setIfExists('rolesMappings', $data ?? [], null);
     }
@@ -314,13 +335,6 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         if ($this->container['processingFlavor'] === null) {
             $invalidProperties[] = "'processingFlavor' can't be null";
         }
-        if ($this->container['periodCron'] === null) {
-            $invalidProperties[] = "'periodCron' can't be null";
-        }
-        if ((mb_strlen($this->container['periodCron']) < 1)) {
-            $invalidProperties[] = "invalid value for 'periodCron', the character length must be bigger than or equal to 1.";
-        }
-
         if ($this->container['sftpAddress'] === null) {
             $invalidProperties[] = "'sftpAddress' can't be null";
         }
@@ -335,6 +349,16 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
             $invalidProperties[] = "invalid value for 'sftpUser', the character length must be bigger than or equal to 1.";
         }
 
+        if ($this->container['hostKeyFingerprint'] === null) {
+            $invalidProperties[] = "'hostKeyFingerprint' can't be null";
+        }
+        if ((mb_strlen($this->container['hostKeyFingerprint']) < 1)) {
+            $invalidProperties[] = "invalid value for 'hostKeyFingerprint', the character length must be bigger than or equal to 1.";
+        }
+
+        if ($this->container['files'] === null) {
+            $invalidProperties[] = "'files' can't be null";
+        }
         if ($this->container['rolesMappings'] === null) {
             $invalidProperties[] = "'rolesMappings' can't be null";
         }
@@ -383,7 +407,7 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Gets periodCron
      *
-     * @return string
+     * @return string|null
      */
     public function getPeriodCron()
     {
@@ -393,20 +417,22 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
     /**
      * Sets periodCron
      *
-     * @param string $periodCron Cron expression controlling how often the SFTP source is polled for new files.
+     * @param string|null $periodCron Cron expression controlling how often the SFTP source is polled for new files. Omit when the import only runs on demand.
      *
      * @return self
      */
     public function setPeriodCron($periodCron)
     {
         if (is_null($periodCron)) {
-            throw new \InvalidArgumentException('non-nullable periodCron cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'periodCron');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('periodCron', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
-
-        if ((mb_strlen($periodCron) < 1)) {
-            throw new \InvalidArgumentException('invalid length for $periodCron when calling UpsertSftpImportConfigRequest., must be bigger than or equal to 1.');
-        }
-
         $this->container['periodCron'] = $periodCron;
 
         return $this;
@@ -472,6 +498,99 @@ class UpsertSftpImportConfigRequest implements ModelInterface, ArrayAccess, \Jso
         }
 
         $this->container['sftpUser'] = $sftpUser;
+
+        return $this;
+    }
+
+    /**
+     * Gets hostKeyFingerprint
+     *
+     * @return string
+     */
+    public function getHostKeyFingerprint()
+    {
+        return $this->container['hostKeyFingerprint'];
+    }
+
+    /**
+     * Sets hostKeyFingerprint
+     *
+     * @param string $hostKeyFingerprint SHA256 fingerprint of the SFTP server host key, as printed by `ssh-keygen -lf` (e.g. \"SHA256:...\"). Connections to a server presenting a different host key are refused.
+     *
+     * @return self
+     */
+    public function setHostKeyFingerprint($hostKeyFingerprint)
+    {
+        if (is_null($hostKeyFingerprint)) {
+            throw new \InvalidArgumentException('non-nullable hostKeyFingerprint cannot be null');
+        }
+
+        if ((mb_strlen($hostKeyFingerprint) < 1)) {
+            throw new \InvalidArgumentException('invalid length for $hostKeyFingerprint when calling UpsertSftpImportConfigRequest., must be bigger than or equal to 1.');
+        }
+
+        $this->container['hostKeyFingerprint'] = $hostKeyFingerprint;
+
+        return $this;
+    }
+
+    /**
+     * Gets remoteDirectory
+     *
+     * @return string|null
+     */
+    public function getRemoteDirectory()
+    {
+        return $this->container['remoteDirectory'];
+    }
+
+    /**
+     * Sets remoteDirectory
+     *
+     * @param string|null $remoteDirectory Directory on the SFTP server to read files from. When omitted, the home directory of the user is used.
+     *
+     * @return self
+     */
+    public function setRemoteDirectory($remoteDirectory)
+    {
+        if (is_null($remoteDirectory)) {
+            array_push($this->openAPINullablesSetToNull, 'remoteDirectory');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('remoteDirectory', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['remoteDirectory'] = $remoteDirectory;
+
+        return $this;
+    }
+
+    /**
+     * Gets files
+     *
+     * @return \SaltoKS\Model\SftpFileDefinitionRequest[]
+     */
+    public function getFiles()
+    {
+        return $this->container['files'];
+    }
+
+    /**
+     * Sets files
+     *
+     * @param \SaltoKS\Model\SftpFileDefinitionRequest[] $files The files every delivery consists of. All patterns use the same date format, the date identifies the delivery.
+     *
+     * @return self
+     */
+    public function setFiles($files)
+    {
+        if (is_null($files)) {
+            throw new \InvalidArgumentException('non-nullable files cannot be null');
+        }
+        $this->container['files'] = $files;
 
         return $this;
     }

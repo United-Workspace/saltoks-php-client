@@ -63,6 +63,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         'periodCron' => 'string',
         'sftpAddress' => 'string',
         'sftpUser' => 'string',
+        'hostKeyFingerprint' => 'string',
+        'remoteDirectory' => 'string',
+        'files' => '\SaltoKS\Model\SftpFileDefinitionResponse[]',
         'authMethod' => '\SaltoKS\Model\SftpAuthMethod',
         'defaultProductRoleCode' => 'string',
         'rolesMappings' => '\SaltoKS\Model\RoleMappingResponse[]'
@@ -80,6 +83,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         'periodCron' => null,
         'sftpAddress' => null,
         'sftpUser' => null,
+        'hostKeyFingerprint' => null,
+        'remoteDirectory' => null,
+        'files' => null,
         'authMethod' => null,
         'defaultProductRoleCode' => null,
         'rolesMappings' => null
@@ -92,9 +98,12 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
       */
     protected static array $openAPINullables = [
         'processingFlavor' => false,
-        'periodCron' => false,
+        'periodCron' => true,
         'sftpAddress' => false,
         'sftpUser' => false,
+        'hostKeyFingerprint' => true,
+        'remoteDirectory' => true,
+        'files' => false,
         'authMethod' => false,
         'defaultProductRoleCode' => true,
         'rolesMappings' => false
@@ -190,6 +199,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         'periodCron' => 'periodCron',
         'sftpAddress' => 'sftpAddress',
         'sftpUser' => 'sftpUser',
+        'hostKeyFingerprint' => 'hostKeyFingerprint',
+        'remoteDirectory' => 'remoteDirectory',
+        'files' => 'files',
         'authMethod' => 'authMethod',
         'defaultProductRoleCode' => 'defaultProductRoleCode',
         'rolesMappings' => 'rolesMappings'
@@ -205,6 +217,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         'periodCron' => 'setPeriodCron',
         'sftpAddress' => 'setSftpAddress',
         'sftpUser' => 'setSftpUser',
+        'hostKeyFingerprint' => 'setHostKeyFingerprint',
+        'remoteDirectory' => 'setRemoteDirectory',
+        'files' => 'setFiles',
         'authMethod' => 'setAuthMethod',
         'defaultProductRoleCode' => 'setDefaultProductRoleCode',
         'rolesMappings' => 'setRolesMappings'
@@ -220,6 +235,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         'periodCron' => 'getPeriodCron',
         'sftpAddress' => 'getSftpAddress',
         'sftpUser' => 'getSftpUser',
+        'hostKeyFingerprint' => 'getHostKeyFingerprint',
+        'remoteDirectory' => 'getRemoteDirectory',
+        'files' => 'getFiles',
         'authMethod' => 'getAuthMethod',
         'defaultProductRoleCode' => 'getDefaultProductRoleCode',
         'rolesMappings' => 'getRolesMappings'
@@ -286,6 +304,9 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
         $this->setIfExists('periodCron', $data ?? [], null);
         $this->setIfExists('sftpAddress', $data ?? [], null);
         $this->setIfExists('sftpUser', $data ?? [], null);
+        $this->setIfExists('hostKeyFingerprint', $data ?? [], null);
+        $this->setIfExists('remoteDirectory', $data ?? [], null);
+        $this->setIfExists('files', $data ?? [], null);
         $this->setIfExists('authMethod', $data ?? [], null);
         $this->setIfExists('defaultProductRoleCode', $data ?? [], null);
         $this->setIfExists('rolesMappings', $data ?? [], null);
@@ -373,14 +394,21 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
     /**
      * Sets periodCron
      *
-     * @param string|null $periodCron Cron expression controlling how often the SFTP source is polled for new files.
+     * @param string|null $periodCron Cron expression controlling how often the SFTP source is polled for new files. Null when the import only runs on demand.
      *
      * @return self
      */
     public function setPeriodCron($periodCron)
     {
         if (is_null($periodCron)) {
-            throw new \InvalidArgumentException('non-nullable periodCron cannot be null');
+            array_push($this->openAPINullablesSetToNull, 'periodCron');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('periodCron', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
         }
         $this->container['periodCron'] = $periodCron;
 
@@ -437,6 +465,101 @@ class ImportConfigurationSettingsResponse implements ModelInterface, ArrayAccess
             throw new \InvalidArgumentException('non-nullable sftpUser cannot be null');
         }
         $this->container['sftpUser'] = $sftpUser;
+
+        return $this;
+    }
+
+    /**
+     * Gets hostKeyFingerprint
+     *
+     * @return string|null
+     */
+    public function getHostKeyFingerprint()
+    {
+        return $this->container['hostKeyFingerprint'];
+    }
+
+    /**
+     * Sets hostKeyFingerprint
+     *
+     * @param string|null $hostKeyFingerprint SHA256 fingerprint of the SFTP server host key. Null when it has not been configured yet.
+     *
+     * @return self
+     */
+    public function setHostKeyFingerprint($hostKeyFingerprint)
+    {
+        if (is_null($hostKeyFingerprint)) {
+            array_push($this->openAPINullablesSetToNull, 'hostKeyFingerprint');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('hostKeyFingerprint', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['hostKeyFingerprint'] = $hostKeyFingerprint;
+
+        return $this;
+    }
+
+    /**
+     * Gets remoteDirectory
+     *
+     * @return string|null
+     */
+    public function getRemoteDirectory()
+    {
+        return $this->container['remoteDirectory'];
+    }
+
+    /**
+     * Sets remoteDirectory
+     *
+     * @param string|null $remoteDirectory Directory on the SFTP server to read files from. Null means the home directory of the user.
+     *
+     * @return self
+     */
+    public function setRemoteDirectory($remoteDirectory)
+    {
+        if (is_null($remoteDirectory)) {
+            array_push($this->openAPINullablesSetToNull, 'remoteDirectory');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('remoteDirectory', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['remoteDirectory'] = $remoteDirectory;
+
+        return $this;
+    }
+
+    /**
+     * Gets files
+     *
+     * @return \SaltoKS\Model\SftpFileDefinitionResponse[]|null
+     */
+    public function getFiles()
+    {
+        return $this->container['files'];
+    }
+
+    /**
+     * Sets files
+     *
+     * @param \SaltoKS\Model\SftpFileDefinitionResponse[]|null $files The files every delivery consists of. Empty when they have not been configured yet.
+     *
+     * @return self
+     */
+    public function setFiles($files)
+    {
+        if (is_null($files)) {
+            throw new \InvalidArgumentException('non-nullable files cannot be null');
+        }
+        $this->container['files'] = $files;
 
         return $this;
     }

@@ -24352,7 +24352,8 @@
           },
           "periodCron": {
             "type": "string",
-            "description": "Cron expression controlling how often the SFTP source is polled for new files."
+            "description": "Cron expression controlling how often the SFTP source is polled for new files.\nNull when the import only runs on demand.",
+            "nullable": true
           },
           "sftpAddress": {
             "type": "string",
@@ -24361,6 +24362,23 @@
           "sftpUser": {
             "type": "string",
             "description": "Username used to authenticate against the SFTP server."
+          },
+          "hostKeyFingerprint": {
+            "type": "string",
+            "description": "SHA256 fingerprint of the SFTP server host key. Null when it has not been configured yet.",
+            "nullable": true
+          },
+          "remoteDirectory": {
+            "type": "string",
+            "description": "Directory on the SFTP server to read files from. Null means the home directory of the user.",
+            "nullable": true
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SftpFileDefinitionResponse"
+            },
+            "description": "The files every delivery consists of. Empty when they have not been configured yet."
           },
           "authMethod": {
             "$ref": "#/components/schemas/SftpAuthMethod"
@@ -29482,6 +29500,52 @@
         ],
         "type": "string"
       },
+      "SftpFileDefinitionRequest": {
+        "required": [
+          "key",
+          "pattern"
+        ],
+        "type": "object",
+        "properties": {
+          "key": {
+            "minLength": 1,
+            "type": "string",
+            "description": "Identifies the file to the processing flavor, e.g. \"users\". Lower case letters, digits, '-' and '_'."
+          },
+          "pattern": {
+            "minLength": 1,
+            "type": "string",
+            "description": "File name with a single token holding a fixed-width date format, optionally with a time, e.g. \"USERS_{yyyyMMdd}\"\nor \"USERS_{yyyyMMdd_HHmmss}.txt\". Matched case-insensitively; extensions such as \".txt.gpg\" may follow."
+          },
+          "directory": {
+            "type": "string",
+            "description": "Directory of the file, relative to the remote directory, e.g. \"users\". When omitted, the file is read from\nthe remote directory itself.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A file that every delivery of the SFTP source contains."
+      },
+      "SftpFileDefinitionResponse": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "Identifies the file to the processing flavor."
+          },
+          "pattern": {
+            "type": "string",
+            "description": "File name with a single date token, e.g. \"USERS_{yyyyMMdd}\"."
+          },
+          "directory": {
+            "type": "string",
+            "description": "Directory of the file, relative to the remote directory. Null means the remote directory itself.",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "A file that every delivery of the SFTP source contains."
+      },
       "SignalStrengthResponse": {
         "type": "object",
         "properties": {
@@ -31103,6 +31167,18 @@
         "additionalProperties": false,
         "description": "Represents a tree item"
       },
+      "TriggerImportResponse": {
+        "type": "object",
+        "properties": {
+          "importId": {
+            "type": "string",
+            "description": "The id of the created import run",
+            "format": "uuid"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Response for Trigger Import endpoint"
+      },
       "UpdateRoleSettingsRequest": {
         "type": "object",
         "properties": {
@@ -31174,7 +31250,8 @@
       },
       "UpsertSftpImportConfigRequest": {
         "required": [
-          "periodCron",
+          "files",
+          "hostKeyFingerprint",
           "processingFlavor",
           "rolesMappings",
           "sftpAddress",
@@ -31186,9 +31263,9 @@
             "$ref": "#/components/schemas/ImportProcessingFlavor"
           },
           "periodCron": {
-            "minLength": 1,
             "type": "string",
-            "description": "Cron expression controlling how often the SFTP source is polled for new files."
+            "description": "Cron expression controlling how often the SFTP source is polled for new files.\nOmit when the import only runs on demand.",
+            "nullable": true
           },
           "sftpAddress": {
             "minLength": 1,
@@ -31199,6 +31276,23 @@
             "minLength": 1,
             "type": "string",
             "description": "Username used to authenticate against the SFTP server."
+          },
+          "hostKeyFingerprint": {
+            "minLength": 1,
+            "type": "string",
+            "description": "SHA256 fingerprint of the SFTP server host key, as printed by `ssh-keygen -lf` (e.g. \"SHA256:...\").\nConnections to a server presenting a different host key are refused."
+          },
+          "remoteDirectory": {
+            "type": "string",
+            "description": "Directory on the SFTP server to read files from. When omitted, the home directory of the user is used.",
+            "nullable": true
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SftpFileDefinitionRequest"
+            },
+            "description": "The files every delivery consists of. All patterns use the same date format, the date identifies the delivery."
           },
           "defaultProductRoleCode": {
             "type": "string",

@@ -117,6 +117,33 @@ class ImportConfigurationSettingsResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "hostKeyFingerprint"
+     */
+    public function testPropertyHostKeyFingerprint()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "remoteDirectory"
+     */
+    public function testPropertyRemoteDirectory()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "files"
+     */
+    public function testPropertyFiles()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "authMethod"
      */
     public function testPropertyAuthMethod()
