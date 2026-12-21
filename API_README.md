@@ -104,14 +104,14 @@ Class | Method | HTTP request | Description
 *AccessGroupsTimeSchedulesApi* | [**v11SitesSiteIdAccessGroupsAccessGroupIdTimeSchedulesPost**](docs/Api/AccessGroupsTimeSchedulesApi.md#v11sitessiteidaccessgroupsaccessgroupidtimeschedulespost) | **POST** /v1.1/sites/{site_id}/access_groups/{access_group_id}/time_schedules | Creates a time schedule for an access group
 *AccessGroupsTimeSchedulesApi* | [**v11SitesSiteIdAccessGroupsAccessGroupIdTimeSchedulesTimeScheduleIdDelete**](docs/Api/AccessGroupsTimeSchedulesApi.md#v11sitessiteidaccessgroupsaccessgroupidtimeschedulestimescheduleiddelete) | **DELETE** /v1.1/sites/{site_id}/access_groups/{access_group_id}/time_schedules/{time_schedule_id} | Deletes a time schedule from an access group
 *AccessGroupsTimeSchedulesApi* | [**v11SitesSiteIdAccessGroupsAccessGroupIdTimeSchedulesTimeScheduleIdPatch**](docs/Api/AccessGroupsTimeSchedulesApi.md#v11sitessiteidaccessgroupsaccessgroupidtimeschedulestimescheduleidpatch) | **PATCH** /v1.1/sites/{site_id}/access_groups/{access_group_id}/time_schedules/{time_schedule_id} | Updates time schedule of an access group
-*ApplicationUsersApi* | [**v1TenantsTenantIdApplicationsApplicationIdUsersPut**](docs/Api/ApplicationUsersApi.md#v1tenantstenantidapplicationsapplicationidusersput) | **PUT** /v1/tenants/{tenantId}/applications/{applicationId}/users | Creates a user if not exists
+*ApplicationUsersApi* | [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut**](docs/Api/ApplicationUsersApi.md#v1enrollmenttenantstenantidapplicationsapplicationidusersput) | **PUT** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/users | Creates a user if not exists
 *AuditApi* | [**v11SitesSiteIdAuditGet**](docs/Api/AuditApi.md#v11sitessiteidauditget) | **GET** /v1.1/sites/{site_id}/audit | Gets audit entries of a site
 *AuditApi* | [**v11SitesSiteIdAuditSettingsGet**](docs/Api/AuditApi.md#v11sitessiteidauditsettingsget) | **GET** /v1.1/sites/{site_id}/audit/settings | Gets audit retention settings of a site
 *AuditApi* | [**v11SitesSiteIdAuditSettingsPut**](docs/Api/AuditApi.md#v11sitessiteidauditsettingsput) | **PUT** /v1.1/sites/{site_id}/audit/settings | [Feature Validation] Create or update the retention settings of a site
 *BulkActionApi* | [**postV2**](docs/Api/BulkActionApi.md#postv2) | **POST** /v2/sites/{siteId}/bulk | Starts the bulk action
-*ConsentRequestsApi* | [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet**](docs/Api/ConsentRequestsApi.md#v1tenantstenantidapplicationsapplicationidtypeconsentrequestsget) | **GET** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Gets consent requests of specific type
-*ConsentRequestsApi* | [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete**](docs/Api/ConsentRequestsApi.md#v1tenantstenantidapplicationsapplicationidtypeconsentrequestsiddelete) | **DELETE** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id} | Deletes consent request
-*ConsentRequestsApi* | [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost**](docs/Api/ConsentRequestsApi.md#v1tenantstenantidapplicationsapplicationidtypeconsentrequestspost) | **POST** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Creates consent request
+*ConsentRequestsApi* | [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet**](docs/Api/ConsentRequestsApi.md#v1enrollmenttenantstenantidapplicationsapplicationidtypeconsentrequestsget) | **GET** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Gets consent requests of specific type
+*ConsentRequestsApi* | [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete**](docs/Api/ConsentRequestsApi.md#v1enrollmenttenantstenantidapplicationsapplicationidtypeconsentrequestsiddelete) | **DELETE** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id} | Deletes consent request
+*ConsentRequestsApi* | [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost**](docs/Api/ConsentRequestsApi.md#v1enrollmenttenantstenantidapplicationsapplicationidtypeconsentrequestspost) | **POST** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Creates consent request
 *CustomSettingsApi* | [**v11SitesSiteIdUsersSiteUserIdSettingsKeyDelete**](docs/Api/CustomSettingsApi.md#v11sitessiteiduserssiteuseridsettingskeydelete) | **DELETE** /v1.1/sites/{site_id}/users/{site_user_id}/settings/{key} | Deletes the custom settings for a site user
 *CustomSettingsApi* | [**v11SitesSiteIdUsersSiteUserIdSettingsKeyGet**](docs/Api/CustomSettingsApi.md#v11sitessiteiduserssiteuseridsettingskeyget) | **GET** /v1.1/sites/{site_id}/users/{site_user_id}/settings/{key} | Gets the custom settings for a site user
 *CustomSettingsApi* | [**v11SitesSiteIdUsersSiteUserIdSettingsKeyPut**](docs/Api/CustomSettingsApi.md#v11sitessiteiduserssiteuseridsettingskeyput) | **PUT** /v1.1/sites/{site_id}/users/{site_user_id}/settings/{key} | Creates or updates the custom settings for a site user
@@ -203,9 +203,9 @@ Class | Method | HTTP request | Description
 *MeKeysApi* | [**v12MeKeysGet**](docs/Api/MeKeysApi.md#v12mekeysget) | **GET** /v1.2/me/keys | Returns user&#39;s own list of keys
 *MePinsApi* | [**v12MePinCustomPut**](docs/Api/MePinsApi.md#v12mepincustomput) | **PUT** /v1.2/me/pin/custom | Create or update custom user pin
 *MePinsApi* | [**v12MePinPut**](docs/Api/MePinsApi.md#v12mepinput) | **PUT** /v1.2/me/pin | Create or update random user pin
-*MyConsentRequestsApi* | [**v1MeConsentRequestsConsentRequestIdDelete**](docs/Api/MyConsentRequestsApi.md#v1meconsentrequestsconsentrequestiddelete) | **DELETE** /v1/me/consentRequests/{consentRequestId} | Delete my consent request.
-*MyConsentRequestsApi* | [**v1MeConsentRequestsConsentRequestIdPatch**](docs/Api/MyConsentRequestsApi.md#v1meconsentrequestsconsentrequestidpatch) | **PATCH** /v1/me/consentRequests/{consentRequestId} | Patch my consent request.
-*MyConsentRequestsApi* | [**v1MeConsentRequestsGet**](docs/Api/MyConsentRequestsApi.md#v1meconsentrequestsget) | **GET** /v1/me/consentRequests | Get my consent requests.
+*MyConsentRequestsApi* | [**v1EnrollmentMeConsentRequestsConsentRequestIdDelete**](docs/Api/MyConsentRequestsApi.md#v1enrollmentmeconsentrequestsconsentrequestiddelete) | **DELETE** /v1/enrollment/me/consentRequests/{consentRequestId} | Delete my consent request.
+*MyConsentRequestsApi* | [**v1EnrollmentMeConsentRequestsConsentRequestIdPatch**](docs/Api/MyConsentRequestsApi.md#v1enrollmentmeconsentrequestsconsentrequestidpatch) | **PATCH** /v1/enrollment/me/consentRequests/{consentRequestId} | Patch my consent request.
+*MyConsentRequestsApi* | [**v1EnrollmentMeConsentRequestsGet**](docs/Api/MyConsentRequestsApi.md#v1enrollmentmeconsentrequestsget) | **GET** /v1/enrollment/me/consentRequests | Get my consent requests.
 *OrganizationMeApi* | [**getMeSitesV2**](docs/Api/OrganizationMeApi.md#getmesitesv2) | **GET** /v2/organizations/{organizationId}/me/sites | Get all Sites per Organization
 *OrganizationMeApi* | [**v2OrganizationsOrganizationIdMePermissionsGet**](docs/Api/OrganizationMeApi.md#v2organizationsorganizationidmepermissionsget) | **GET** /v2/organizations/{organizationId}/me/permissions | Retrieves permissions for specific organization of the current user with OData support
 *OrganizationMeApi* | [**v2OrganizationsOrganizationIdMeRolesGet**](docs/Api/OrganizationMeApi.md#v2organizationsorganizationidmerolesget) | **GET** /v2/organizations/{organizationId}/me/roles | Retrieves roles for specific organization of the current user with OData support
@@ -293,7 +293,7 @@ Class | Method | HTTP request | Description
 *SitesApi* | [**v12SitesSiteIdGet**](docs/Api/SitesApi.md#v12sitessiteidget) | **GET** /v1.2/sites/{site_id} | Gets a single site
 *SitesApi* | [**v12SitesSiteIdInstallerCompanyGet**](docs/Api/SitesApi.md#v12sitessiteidinstallercompanyget) | **GET** /v1.2/sites/{site_id}/installer_company | Returns the default installer company information for the site
 *SitesApi* | [**v12SitesSiteIdMeGet**](docs/Api/SitesApi.md#v12sitessiteidmeget) | **GET** /v1.2/sites/{site_id}/me | Gets the site user&#39;s own information, with the site user&#39;s specific data
-*SitesApi* | [**v2SitesSiteIdGet**](docs/Api/SitesApi.md#v2sitessiteidget) | **GET** /v2/sites/{siteId} | Gets site/application by id
+*SitesApi* | [**v2EnrollmentSitesSiteIdGet**](docs/Api/SitesApi.md#v2enrollmentsitessiteidget) | **GET** /v2/enrollment/sites/{siteId} | Gets site/application by id
 *StatisticsApi* | [**v2SitesSiteIdStatisticsRolesGet**](docs/Api/StatisticsApi.md#v2sitessiteidstatisticsrolesget) | **GET** /v2/sites/{siteId}/statistics/roles | Retrieves, for every role available in the site, the number of subjects it is assigned to in the site. Roles without assignments are returned with a count of 0. Supports OData.
 *SubscriptionHistoryApi* | [**v12SitesSiteIdSubscriptionHistoryGet**](docs/Api/SubscriptionHistoryApi.md#v12sitessiteidsubscriptionhistoryget) | **GET** /v1.2/sites/{site_id}/subscription_history | Gets the subscription history for the site
 *SubscriptionHistoryApi* | [**v12SitesSiteIdSubscriptionHistorySubscriptionIdVouchersGet**](docs/Api/SubscriptionHistoryApi.md#v12sitessiteidsubscriptionhistorysubscriptionidvouchersget) | **GET** /v1.2/sites/{site_id}/subscription_history/{subscription_id}/vouchers | Gets the vouchers for a specific subscription history entry
@@ -565,6 +565,7 @@ Class | Method | HTTP request | Description
 - [PutSiteUserDeviceCertificateRequest](docs/Model/PutSiteUserDeviceCertificateRequest.md)
 - [PutSiteUserPinRequest](docs/Model/PutSiteUserPinRequest.md)
 - [PutSiteUserProfileRequest](docs/Model/PutSiteUserProfileRequest.md)
+- [PutTenantUserProfileRequest](docs/Model/PutTenantUserProfileRequest.md)
 - [RedeemVoucherRequest](docs/Model/RedeemVoucherRequest.md)
 - [RepeaterResponse](docs/Model/RepeaterResponse.md)
 - [RepeaterResponsePagedResponse](docs/Model/RepeaterResponsePagedResponse.md)
@@ -635,6 +636,7 @@ Class | Method | HTTP request | Description
 - [TagRegistrationRequest](docs/Model/TagRegistrationRequest.md)
 - [TagRegistrationState](docs/Model/TagRegistrationState.md)
 - [TagResponse](docs/Model/TagResponse.md)
+- [TenantProfileExternalIdRequest](docs/Model/TenantProfileExternalIdRequest.md)
 - [TenantProfileResponse](docs/Model/TenantProfileResponse.md)
 - [TimeAttendanceReportRequest](docs/Model/TimeAttendanceReportRequest.md)
 - [TreeItemResponse](docs/Model/TreeItemResponse.md)

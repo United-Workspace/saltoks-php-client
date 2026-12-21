@@ -90,6 +90,15 @@ class ImportConfigurationResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "productId"
+     */
+    public function testPropertyProductId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "name"
      */
     public function testPropertyName()

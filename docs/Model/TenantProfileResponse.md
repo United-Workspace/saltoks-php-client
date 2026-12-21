@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **identityId** | **string** | Identity ID | [optional]
 **clientId** | **string** | Client ID | [optional]
 **virtualId** | **string** | Arbitrary unique identifier of the profile (eg. Access Code) | [optional]
+**externalId** | **string** | Id of the profile in an external system, unique per tenant | [optional]
 **type** | [**\SaltoKS\Model\ProfileType**](ProfileType.md) |  | [optional]
 **firstName** | **string** | First Name | [optional]
 **lastName** | **string** | First Name | [optional]

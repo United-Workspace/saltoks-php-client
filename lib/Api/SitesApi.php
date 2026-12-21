@@ -107,7 +107,7 @@ class SitesApi
         'v12SitesSiteIdMeGet' => [
             'application/json',
         ],
-        'v2SitesSiteIdGet' => [
+        'v2EnrollmentSitesSiteIdGet' => [
             'application/json',
         ],
     ];
@@ -3143,38 +3143,38 @@ class SitesApi
     }
 
     /**
-     * Operation v2SitesSiteIdGet
+     * Operation v2EnrollmentSitesSiteIdGet
      *
      * Gets site/application by id
      *
      * @param  string $siteId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2SitesSiteIdGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2EnrollmentSitesSiteIdGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\SiteResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v2SitesSiteIdGet($siteId, string $contentType = self::contentTypes['v2SitesSiteIdGet'][0])
+    public function v2EnrollmentSitesSiteIdGet($siteId, string $contentType = self::contentTypes['v2EnrollmentSitesSiteIdGet'][0])
     {
-        list($response) = $this->v2SitesSiteIdGetWithHttpInfo($siteId, $contentType);
+        list($response) = $this->v2EnrollmentSitesSiteIdGetWithHttpInfo($siteId, $contentType);
         return $response;
     }
 
     /**
-     * Operation v2SitesSiteIdGetWithHttpInfo
+     * Operation v2EnrollmentSitesSiteIdGetWithHttpInfo
      *
      * Gets site/application by id
      *
      * @param  string $siteId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2SitesSiteIdGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2EnrollmentSitesSiteIdGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\SiteResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v2SitesSiteIdGetWithHttpInfo($siteId, string $contentType = self::contentTypes['v2SitesSiteIdGet'][0])
+    public function v2EnrollmentSitesSiteIdGetWithHttpInfo($siteId, string $contentType = self::contentTypes['v2EnrollmentSitesSiteIdGet'][0])
     {
-        $request = $this->v2SitesSiteIdGetRequest($siteId, $contentType);
+        $request = $this->v2EnrollmentSitesSiteIdGetRequest($siteId, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -3288,19 +3288,19 @@ class SitesApi
     }
 
     /**
-     * Operation v2SitesSiteIdGetAsync
+     * Operation v2EnrollmentSitesSiteIdGetAsync
      *
      * Gets site/application by id
      *
      * @param  string $siteId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2SitesSiteIdGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2EnrollmentSitesSiteIdGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v2SitesSiteIdGetAsync($siteId, string $contentType = self::contentTypes['v2SitesSiteIdGet'][0])
+    public function v2EnrollmentSitesSiteIdGetAsync($siteId, string $contentType = self::contentTypes['v2EnrollmentSitesSiteIdGet'][0])
     {
-        return $this->v2SitesSiteIdGetAsyncWithHttpInfo($siteId, $contentType)
+        return $this->v2EnrollmentSitesSiteIdGetAsyncWithHttpInfo($siteId, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -3309,20 +3309,20 @@ class SitesApi
     }
 
     /**
-     * Operation v2SitesSiteIdGetAsyncWithHttpInfo
+     * Operation v2EnrollmentSitesSiteIdGetAsyncWithHttpInfo
      *
      * Gets site/application by id
      *
      * @param  string $siteId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2SitesSiteIdGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2EnrollmentSitesSiteIdGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v2SitesSiteIdGetAsyncWithHttpInfo($siteId, string $contentType = self::contentTypes['v2SitesSiteIdGet'][0])
+    public function v2EnrollmentSitesSiteIdGetAsyncWithHttpInfo($siteId, string $contentType = self::contentTypes['v2EnrollmentSitesSiteIdGet'][0])
     {
         $returnType = '\SaltoKS\Model\SiteResponse';
-        $request = $this->v2SitesSiteIdGetRequest($siteId, $contentType);
+        $request = $this->v2EnrollmentSitesSiteIdGetRequest($siteId, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -3361,26 +3361,26 @@ class SitesApi
     }
 
     /**
-     * Create request for operation 'v2SitesSiteIdGet'
+     * Create request for operation 'v2EnrollmentSitesSiteIdGet'
      *
      * @param  string $siteId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2SitesSiteIdGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v2EnrollmentSitesSiteIdGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v2SitesSiteIdGetRequest($siteId, string $contentType = self::contentTypes['v2SitesSiteIdGet'][0])
+    public function v2EnrollmentSitesSiteIdGetRequest($siteId, string $contentType = self::contentTypes['v2EnrollmentSitesSiteIdGet'][0])
     {
 
         // verify the required parameter 'siteId' is set
         if ($siteId === null || (is_array($siteId) && count($siteId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $siteId when calling v2SitesSiteIdGet'
+                'Missing the required parameter $siteId when calling v2EnrollmentSitesSiteIdGet'
             );
         }
 
 
-        $resourcePath = '/v2/sites/{siteId}';
+        $resourcePath = '/v2/enrollment/sites/{siteId}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

@@ -75,7 +75,7 @@ class ApplicationUsersApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'v1TenantsTenantIdApplicationsApplicationIdUsersPut' => [
+        'v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut' => [
             'application/json',
             'application/*+json',
         ],
@@ -128,42 +128,42 @@ class ApplicationUsersApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdUsersPut
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut
      *
      * Creates a user if not exists
      *
      * @param  string $applicationId  (required)
      * @param  string $tenantId tenantId (required)
      * @param  \SaltoKS\Model\CreateOrGetApplicationUserRequest|null $createOrGetApplicationUserRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\UserResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'][0])
     {
-        list($response) = $this->v1TenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
+        list($response) = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
         return $response;
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo
      *
      * Creates a user if not exists
      *
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateOrGetApplicationUserRequest|null $createOrGetApplicationUserRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\UserResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'][0])
     {
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -277,21 +277,21 @@ class ApplicationUsersApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdUsersPutAsync
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutAsync
      *
      * Creates a user if not exists
      *
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateOrGetApplicationUserRequest|null $createOrGetApplicationUserRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdUsersPutAsync($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutAsync($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'][0])
     {
-        return $this->v1TenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType)
+        return $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -300,22 +300,22 @@ class ApplicationUsersApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo
      *
      * Creates a user if not exists
      *
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateOrGetApplicationUserRequest|null $createOrGetApplicationUserRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutAsyncWithHttpInfo($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'][0])
     {
         $returnType = '\SaltoKS\Model\UserResponse';
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -354,36 +354,36 @@ class ApplicationUsersApi
     }
 
     /**
-     * Create request for operation 'v1TenantsTenantIdApplicationsApplicationIdUsersPut'
+     * Create request for operation 'v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'
      *
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateOrGetApplicationUserRequest|null $createOrGetApplicationUserRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdUsersPut'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPutRequest($applicationId, $tenantId, $createOrGetApplicationUserRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'][0])
     {
 
         // verify the required parameter 'applicationId' is set
         if ($applicationId === null || (is_array($applicationId) && count($applicationId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $applicationId when calling v1TenantsTenantIdApplicationsApplicationIdUsersPut'
+                'Missing the required parameter $applicationId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'
             );
         }
 
         // verify the required parameter 'tenantId' is set
         if ($tenantId === null || (is_array($tenantId) && count($tenantId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $tenantId when calling v1TenantsTenantIdApplicationsApplicationIdUsersPut'
+                'Missing the required parameter $tenantId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut'
             );
         }
 
 
 
-        $resourcePath = '/v1/tenants/{tenantId}/applications/{applicationId}/users';
+        $resourcePath = '/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/users';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

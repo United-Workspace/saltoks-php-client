@@ -13,7 +13,7 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 | [**v12SitesSiteIdGet()**](SitesApi.md#v12SitesSiteIdGet) | **GET** /v1.2/sites/{site_id} | Gets a single site |
 | [**v12SitesSiteIdInstallerCompanyGet()**](SitesApi.md#v12SitesSiteIdInstallerCompanyGet) | **GET** /v1.2/sites/{site_id}/installer_company | Returns the default installer company information for the site |
 | [**v12SitesSiteIdMeGet()**](SitesApi.md#v12SitesSiteIdMeGet) | **GET** /v1.2/sites/{site_id}/me | Gets the site user&#39;s own information, with the site user&#39;s specific data |
-| [**v2SitesSiteIdGet()**](SitesApi.md#v2SitesSiteIdGet) | **GET** /v2/sites/{siteId} | Gets site/application by id |
+| [**v2EnrollmentSitesSiteIdGet()**](SitesApi.md#v2EnrollmentSitesSiteIdGet) | **GET** /v2/enrollment/sites/{siteId} | Gets site/application by id |
 
 
 ## `getSitesV2()`
@@ -575,10 +575,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `v2SitesSiteIdGet()`
+## `v2EnrollmentSitesSiteIdGet()`
 
 ```php
-v2SitesSiteIdGet($siteId): \SaltoKS\Model\SiteResponse
+v2EnrollmentSitesSiteIdGet($siteId): \SaltoKS\Model\SiteResponse
 ```
 
 Gets site/application by id
@@ -603,10 +603,10 @@ $apiInstance = new SaltoKS\Api\SitesApi(
 $siteId = 'siteId_example'; // string | 
 
 try {
-    $result = $apiInstance->v2SitesSiteIdGet($siteId);
+    $result = $apiInstance->v2EnrollmentSitesSiteIdGet($siteId);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling SitesApi->v2SitesSiteIdGet: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling SitesApi->v2EnrollmentSitesSiteIdGet: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

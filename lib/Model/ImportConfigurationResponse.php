@@ -60,6 +60,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPITypes = [
         'id' => 'string',
+        'productId' => 'string',
         'name' => 'string',
         'type' => '\SaltoKS\Model\ImportConfigurationType',
         'isActive' => 'bool',
@@ -75,6 +76,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static $openAPIFormats = [
         'id' => 'uuid',
+        'productId' => 'uuid',
         'name' => null,
         'type' => null,
         'isActive' => null,
@@ -88,6 +90,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
       */
     protected static array $openAPINullables = [
         'id' => false,
+        'productId' => false,
         'name' => false,
         'type' => false,
         'isActive' => false,
@@ -181,6 +184,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $attributeMap = [
         'id' => 'id',
+        'productId' => 'productId',
         'name' => 'name',
         'type' => 'type',
         'isActive' => 'isActive',
@@ -194,6 +198,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $setters = [
         'id' => 'setId',
+        'productId' => 'setProductId',
         'name' => 'setName',
         'type' => 'setType',
         'isActive' => 'setIsActive',
@@ -207,6 +212,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
      */
     protected static $getters = [
         'id' => 'getId',
+        'productId' => 'getProductId',
         'name' => 'getName',
         'type' => 'getType',
         'isActive' => 'getIsActive',
@@ -271,6 +277,7 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
     public function __construct(?array $data = null)
     {
         $this->setIfExists('id', $data ?? [], null);
+        $this->setIfExists('productId', $data ?? [], null);
         $this->setIfExists('name', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('isActive', $data ?? [], null);
@@ -342,6 +349,33 @@ class ImportConfigurationResponse implements ModelInterface, ArrayAccess, \JsonS
             throw new \InvalidArgumentException('non-nullable id cannot be null');
         }
         $this->container['id'] = $id;
+
+        return $this;
+    }
+
+    /**
+     * Gets productId
+     *
+     * @return string|null
+     */
+    public function getProductId()
+    {
+        return $this->container['productId'];
+    }
+
+    /**
+     * Sets productId
+     *
+     * @param string|null $productId Id of the product the import configuration belongs to
+     *
+     * @return self
+     */
+    public function setProductId($productId)
+    {
+        if (is_null($productId)) {
+            throw new \InvalidArgumentException('non-nullable productId cannot be null');
+        }
+        $this->container['productId'] = $productId;
 
         return $this;
     }

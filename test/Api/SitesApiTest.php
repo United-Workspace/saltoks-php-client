@@ -181,12 +181,12 @@ class SitesApiTest extends TestCase
     }
 
     /**
-     * Test case for v2SitesSiteIdGet
+     * Test case for v2EnrollmentSitesSiteIdGet
      *
      * Gets site/application by id.
      *
      */
-    public function testV2SitesSiteIdGet()
+    public function testV2EnrollmentSitesSiteIdGet()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

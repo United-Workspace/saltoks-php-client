@@ -75,13 +75,13 @@ class ConsentRequestsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet' => [
+        'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet' => [
             'application/json',
         ],
-        'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete' => [
+        'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete' => [
             'application/json',
         ],
-        'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost' => [
+        'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost' => [
             'application/json',
             'application/*+json',
         ],
@@ -134,7 +134,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet
      *
      * Gets consent requests of specific type
      *
@@ -148,20 +148,20 @@ class ConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\ConsentRequestResponsePagedResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
     {
-        list($response) = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
+        list($response) = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
         return $response;
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo
      *
      * Gets consent requests of specific type
      *
@@ -175,15 +175,15 @@ class ConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\ConsentRequestResponsePagedResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetWithHttpInfo($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
     {
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -283,7 +283,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsync
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsync
      *
      * Gets consent requests of specific type
      *
@@ -297,14 +297,14 @@ class ConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsync($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsync($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
     {
-        return $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType)
+        return $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -313,7 +313,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo
      *
      * Gets consent requests of specific type
      *
@@ -327,15 +327,15 @@ class ConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetAsyncWithHttpInfo($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
     {
         $returnType = '\SaltoKS\Model\ConsentRequestResponsePagedResponse';
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -374,7 +374,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
+     * Create request for operation 'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
      *
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $applicationId  (required)
@@ -386,32 +386,32 @@ class ConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGetRequest($type, $applicationId, $tenantId, $metadataKey = null, $metadataValue = null, $filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'][0])
     {
 
         // verify the required parameter 'type' is set
         if ($type === null || (is_array($type) && count($type) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $type when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
+                'Missing the required parameter $type when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
             );
         }
 
         // verify the required parameter 'applicationId' is set
         if ($applicationId === null || (is_array($applicationId) && count($applicationId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $applicationId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
+                'Missing the required parameter $applicationId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
             );
         }
 
         // verify the required parameter 'tenantId' is set
         if ($tenantId === null || (is_array($tenantId) && count($tenantId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $tenantId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
+                'Missing the required parameter $tenantId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet'
             );
         }
 
@@ -423,7 +423,7 @@ class ConsentRequestsApi
 
 
 
-        $resourcePath = '/v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests';
+        $resourcePath = '/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -579,7 +579,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete
      *
      * Deletes consent request
      *
@@ -587,19 +587,19 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $tenantId tenantId (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
     {
-        $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo($id, $applicationId, $type, $tenantId, $contentType);
+        $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo($id, $applicationId, $type, $tenantId, $contentType);
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo
      *
      * Deletes consent request
      *
@@ -607,15 +607,15 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $tenantId (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteWithHttpInfo($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
     {
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -675,7 +675,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsync
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsync
      *
      * Deletes consent request
      *
@@ -683,14 +683,14 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $tenantId (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsync($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsync($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
     {
-        return $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo($id, $applicationId, $type, $tenantId, $contentType)
+        return $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo($id, $applicationId, $type, $tenantId, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -699,7 +699,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo
      *
      * Deletes consent request
      *
@@ -707,15 +707,15 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $tenantId (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteAsyncWithHttpInfo($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
     {
         $returnType = '';
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -741,50 +741,50 @@ class ConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
+     * Create request for operation 'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
      *
      * @param  string $id  (required)
      * @param  string $applicationId  (required)
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $tenantId (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDeleteRequest($id, $applicationId, $type, $tenantId, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'][0])
     {
 
         // verify the required parameter 'id' is set
         if ($id === null || (is_array($id) && count($id) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $id when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
+                'Missing the required parameter $id when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
             );
         }
 
         // verify the required parameter 'applicationId' is set
         if ($applicationId === null || (is_array($applicationId) && count($applicationId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $applicationId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
+                'Missing the required parameter $applicationId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
             );
         }
 
         // verify the required parameter 'type' is set
         if ($type === null || (is_array($type) && count($type) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $type when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
+                'Missing the required parameter $type when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
             );
         }
 
         // verify the required parameter 'tenantId' is set
         if ($tenantId === null || (is_array($tenantId) && count($tenantId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $tenantId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
+                'Missing the required parameter $tenantId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete'
             );
         }
 
 
-        $resourcePath = '/v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id}';
+        $resourcePath = '/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -885,7 +885,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost
      *
      * Creates consent request
      *
@@ -893,20 +893,20 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  string $tenantId tenantId (required)
      * @param  \SaltoKS\Model\CreateConsentRequest|null $createConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\ConsentRequestResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
     {
-        list($response) = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
+        list($response) = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
         return $response;
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo
      *
      * Creates consent request
      *
@@ -914,15 +914,15 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateConsentRequest|null $createConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\ConsentRequestResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
     {
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -1036,7 +1036,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsync
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsync
      *
      * Creates consent request
      *
@@ -1044,14 +1044,14 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateConsentRequest|null $createConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsync($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsync($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
     {
-        return $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest, $contentType)
+        return $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -1060,7 +1060,7 @@ class ConsentRequestsApi
     }
 
     /**
-     * Operation v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo
+     * Operation v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo
      *
      * Creates consent request
      *
@@ -1068,15 +1068,15 @@ class ConsentRequestsApi
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateConsentRequest|null $createConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostAsyncWithHttpInfo($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
     {
         $returnType = '\SaltoKS\Model\ConsentRequestResponse';
-        $request = $this->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
+        $request = $this->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -1115,44 +1115,44 @@ class ConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
+     * Create request for operation 'v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
      *
      * @param  \SaltoKS\Model\ConsentRequestType $type  (required)
      * @param  string $applicationId  (required)
      * @param  string $tenantId (required)
      * @param  \SaltoKS\Model\CreateConsentRequest|null $createConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
+    public function v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPostRequest($type, $applicationId, $tenantId, $createConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'][0])
     {
 
         // verify the required parameter 'type' is set
         if ($type === null || (is_array($type) && count($type) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $type when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
+                'Missing the required parameter $type when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
             );
         }
 
         // verify the required parameter 'applicationId' is set
         if ($applicationId === null || (is_array($applicationId) && count($applicationId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $applicationId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
+                'Missing the required parameter $applicationId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
             );
         }
 
         // verify the required parameter 'tenantId' is set
         if ($tenantId === null || (is_array($tenantId) && count($tenantId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $tenantId when calling v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
+                'Missing the required parameter $tenantId when calling v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost'
             );
         }
 
 
 
-        $resourcePath = '/v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests';
+        $resourcePath = '/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

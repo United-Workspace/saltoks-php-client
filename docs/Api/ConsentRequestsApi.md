@@ -4,15 +4,15 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()**](ConsentRequestsApi.md#v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet) | **GET** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Gets consent requests of specific type |
-| [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()**](ConsentRequestsApi.md#v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete) | **DELETE** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id} | Deletes consent request |
-| [**v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()**](ConsentRequestsApi.md#v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost) | **POST** /v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Creates consent request |
+| [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()**](ConsentRequestsApi.md#v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet) | **GET** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Gets consent requests of specific type |
+| [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()**](ConsentRequestsApi.md#v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete) | **DELETE** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id} | Deletes consent request |
+| [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()**](ConsentRequestsApi.md#v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost) | **POST** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests | Creates consent request |
 
 
-## `v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()`
+## `v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()`
 
 ```php
-v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count): \SaltoKS\Model\ConsentRequestResponsePagedResponse
+v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count): \SaltoKS\Model\ConsentRequestResponsePagedResponse
 ```
 
 Gets consent requests of specific type
@@ -46,10 +46,10 @@ $top = 56; // int | The number of results to return.
 $count = True; // bool | Counts the total number of results.
 
 try {
-    $result = $apiInstance->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count);
+    $result = $apiInstance->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet($type, $applicationId, $tenantId, $metadataKey, $metadataValue, $filter, $orderby, $skip, $top, $count);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling ConsentRequestsApi->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ConsentRequestsApi->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -85,10 +85,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()`
+## `v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()`
 
 ```php
-v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId)
+v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId)
 ```
 
 Deletes consent request
@@ -116,9 +116,9 @@ $type = new \SaltoKS\Model\\SaltoKS\Model\ConsentRequestType(); // \SaltoKS\Mode
 $tenantId = 'tenantId_example'; // string
 
 try {
-    $apiInstance->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId);
+    $apiInstance->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete($id, $applicationId, $type, $tenantId);
 } catch (Exception $e) {
-    echo 'Exception when calling ConsentRequestsApi->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ConsentRequestsApi->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -148,10 +148,10 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()`
+## `v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()`
 
 ```php
-v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest): \SaltoKS\Model\ConsentRequestResponse
+v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest): \SaltoKS\Model\ConsentRequestResponse
 ```
 
 Creates consent request
@@ -179,10 +179,10 @@ $tenantId = 'tenantId_example'; // string
 $createConsentRequest = new \SaltoKS\Model\CreateConsentRequest(); // \SaltoKS\Model\CreateConsentRequest | 
 
 try {
-    $result = $apiInstance->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest);
+    $result = $apiInstance->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost($type, $applicationId, $tenantId, $createConsentRequest);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling ConsentRequestsApi->v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ConsentRequestsApi->v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

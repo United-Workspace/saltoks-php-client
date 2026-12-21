@@ -4,13 +4,13 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**v1TenantsTenantIdApplicationsApplicationIdUsersPut()**](ApplicationUsersApi.md#v1TenantsTenantIdApplicationsApplicationIdUsersPut) | **PUT** /v1/tenants/{tenantId}/applications/{applicationId}/users | Creates a user if not exists |
+| [**v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut()**](ApplicationUsersApi.md#v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut) | **PUT** /v1/enrollment/tenants/{tenantId}/applications/{applicationId}/users | Creates a user if not exists |
 
 
-## `v1TenantsTenantIdApplicationsApplicationIdUsersPut()`
+## `v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut()`
 
 ```php
-v1TenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest): \SaltoKS\Model\UserResponse
+v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest): \SaltoKS\Model\UserResponse
 ```
 
 Creates a user if not exists
@@ -37,10 +37,10 @@ $tenantId = 'tenantId_example'; // string
 $createOrGetApplicationUserRequest = new \SaltoKS\Model\CreateOrGetApplicationUserRequest(); // \SaltoKS\Model\CreateOrGetApplicationUserRequest | 
 
 try {
-    $result = $apiInstance->v1TenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest);
+    $result = $apiInstance->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut($applicationId, $tenantId, $createOrGetApplicationUserRequest);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling ApplicationUsersApi->v1TenantsTenantIdApplicationsApplicationIdUsersPut: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling ApplicationUsersApi->v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut: ', $e->getMessage(), PHP_EOL;
 }
 ```
 

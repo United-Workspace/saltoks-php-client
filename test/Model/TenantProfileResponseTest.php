@@ -126,6 +126,15 @@ class TenantProfileResponseTest extends TestCase
     }
 
     /**
+     * Test attribute "externalId"
+     */
+    public function testPropertyExternalId()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
      * Test attribute "type"
      */
     public function testPropertyType()
