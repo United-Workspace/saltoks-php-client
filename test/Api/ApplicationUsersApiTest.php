@@ -73,12 +73,12 @@ class ApplicationUsersApiTest extends TestCase
     }
 
     /**
-     * Test case for v1TenantsTenantIdApplicationsApplicationIdUsersPut
+     * Test case for v1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut
      *
      * Creates a user if not exists.
      *
      */
-    public function testV1TenantsTenantIdApplicationsApplicationIdUsersPut()
+    public function testV1EnrollmentTenantsTenantIdApplicationsApplicationIdUsersPut()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

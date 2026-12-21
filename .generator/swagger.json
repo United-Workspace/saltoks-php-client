@@ -20328,7 +20328,7 @@
         }
       }
     },
-    "/v1/tenants/{tenantId}/applications/{applicationId}/users": {
+    "/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/users": {
       "put": {
         "tags": [
           "ApplicationUsers"
@@ -20419,7 +20419,7 @@
         }
       }
     },
-    "/v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests": {
+    "/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests": {
       "get": {
         "tags": [
           "ConsentRequests"
@@ -20651,7 +20651,7 @@
         }
       }
     },
-    "/v1/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id}": {
+    "/v1/enrollment/tenants/{tenantId}/applications/{applicationId}/{type}/consentRequests/{id}": {
       "delete": {
         "tags": [
           "ConsentRequests"
@@ -20739,7 +20739,7 @@
         }
       }
     },
-    "/v1/me/consentRequests": {
+    "/v1/enrollment/me/consentRequests": {
       "get": {
         "tags": [
           "MyConsentRequests"
@@ -20837,7 +20837,7 @@
         }
       }
     },
-    "/v1/me/consentRequests/{consentRequestId}": {
+    "/v1/enrollment/me/consentRequests/{consentRequestId}": {
       "patch": {
         "tags": [
           "MyConsentRequests"
@@ -20965,7 +20965,7 @@
         }
       }
     },
-    "/v2/sites/{siteId}": {
+    "/v2/enrollment/sites/{siteId}": {
       "get": {
         "tags": [
           "Sites"
@@ -21921,6 +21921,9 @@
           "403": {
             "description": "Forbidden"
           },
+          "404": {
+            "description": "Not Found"
+          },
           "500": {
             "description": "Internal Server Error",
             "content": {
@@ -21988,6 +21991,9 @@
           },
           "403": {
             "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
           },
           "500": {
             "description": "Internal Server Error",
@@ -24303,6 +24309,11 @@
           "id": {
             "type": "string",
             "description": "Id of the import configuration",
+            "format": "uuid"
+          },
+          "productId": {
+            "type": "string",
+            "description": "Id of the product the import configuration belongs to",
             "format": "uuid"
           },
           "name": {
@@ -29010,6 +29021,34 @@
         "additionalProperties": false,
         "description": "Site User Profile Request"
       },
+      "PutTenantUserProfileRequest": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "First Name. Ignored if the profile has a completed profile"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last Name. Ignored if the profile has a completed profile"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email. Used to uniquely identify the profile within the tenant"
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number. Ignored if the profile already exists",
+            "nullable": true
+          },
+          "skipUserNotifications": {
+            "type": "boolean",
+            "description": "Indicates if the user, if created, should receive IDS notification"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Create or Update Tenant Profile Request"
+      },
       "RedeemVoucherRequest": {
         "required": [
           "voucher_code"
@@ -30996,6 +31035,18 @@
         },
         "additionalProperties": false
       },
+      "TenantProfileExternalIdRequest": {
+        "type": "object",
+        "properties": {
+          "externalId": {
+            "type": "string",
+            "description": "Id of the profile in an external system, unique per tenant. Null removes the external id",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Tenant Profile External Id Request"
+      },
       "TenantProfileResponse": {
         "type": "object",
         "properties": {
@@ -31024,6 +31075,11 @@
           "virtualId": {
             "type": "string",
             "description": "Arbitrary unique identifier of the profile (eg. Access Code)",
+            "nullable": true
+          },
+          "externalId": {
+            "type": "string",
+            "description": "Id of the profile in an external system, unique per tenant",
             "nullable": true
           },
           "type": {

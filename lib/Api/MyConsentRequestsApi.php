@@ -75,14 +75,14 @@ class MyConsentRequestsApi
 
     /** @var string[] $contentTypes **/
     public const contentTypes = [
-        'v1MeConsentRequestsConsentRequestIdDelete' => [
+        'v1EnrollmentMeConsentRequestsConsentRequestIdDelete' => [
             'application/json',
         ],
-        'v1MeConsentRequestsConsentRequestIdPatch' => [
+        'v1EnrollmentMeConsentRequestsConsentRequestIdPatch' => [
             'application/json',
             'application/*+json',
         ],
-        'v1MeConsentRequestsGet' => [
+        'v1EnrollmentMeConsentRequestsGet' => [
             'application/json',
         ],
     ];
@@ -134,37 +134,37 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdDelete
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdDelete
      *
      * Delete my consent request.
      *
      * @param  string $consentRequestId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return void
      */
-    public function v1MeConsentRequestsConsentRequestIdDelete($consentRequestId, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdDelete($consentRequestId, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'][0])
     {
-        $this->v1MeConsentRequestsConsentRequestIdDeleteWithHttpInfo($consentRequestId, $contentType);
+        $this->v1EnrollmentMeConsentRequestsConsentRequestIdDeleteWithHttpInfo($consentRequestId, $contentType);
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdDeleteWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdDeleteWithHttpInfo
      *
      * Delete my consent request.
      *
      * @param  string $consentRequestId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of null, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1MeConsentRequestsConsentRequestIdDeleteWithHttpInfo($consentRequestId, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdDeleteWithHttpInfo($consentRequestId, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'][0])
     {
-        $request = $this->v1MeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -216,19 +216,19 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdDeleteAsync
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdDeleteAsync
      *
      * Delete my consent request.
      *
      * @param  string $consentRequestId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsConsentRequestIdDeleteAsync($consentRequestId, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdDeleteAsync($consentRequestId, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'][0])
     {
-        return $this->v1MeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo($consentRequestId, $contentType)
+        return $this->v1EnrollmentMeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo($consentRequestId, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -237,20 +237,20 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo
      *
      * Delete my consent request.
      *
      * @param  string $consentRequestId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo($consentRequestId, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdDeleteAsyncWithHttpInfo($consentRequestId, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'][0])
     {
         $returnType = '';
-        $request = $this->v1MeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -276,26 +276,26 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1MeConsentRequestsConsentRequestIdDelete'
+     * Create request for operation 'v1EnrollmentMeConsentRequestsConsentRequestIdDelete'
      *
      * @param  string $consentRequestId  (required)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1MeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdDelete'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdDeleteRequest($consentRequestId, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdDelete'][0])
     {
 
         // verify the required parameter 'consentRequestId' is set
         if ($consentRequestId === null || (is_array($consentRequestId) && count($consentRequestId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $consentRequestId when calling v1MeConsentRequestsConsentRequestIdDelete'
+                'Missing the required parameter $consentRequestId when calling v1EnrollmentMeConsentRequestsConsentRequestIdDelete'
             );
         }
 
 
-        $resourcePath = '/v1/me/consentRequests/{consentRequestId}';
+        $resourcePath = '/v1/enrollment/me/consentRequests/{consentRequestId}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -372,40 +372,40 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdPatch
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdPatch
      *
      * Patch my consent request.
      *
      * @param  string $consentRequestId  (required)
      * @param  \SaltoKS\Model\PatchMyConsentRequest|null $patchMyConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\MyConsentRequestResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v1MeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'][0])
     {
-        list($response) = $this->v1MeConsentRequestsConsentRequestIdPatchWithHttpInfo($consentRequestId, $patchMyConsentRequest, $contentType);
+        list($response) = $this->v1EnrollmentMeConsentRequestsConsentRequestIdPatchWithHttpInfo($consentRequestId, $patchMyConsentRequest, $contentType);
         return $response;
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdPatchWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdPatchWithHttpInfo
      *
      * Patch my consent request.
      *
      * @param  string $consentRequestId  (required)
      * @param  \SaltoKS\Model\PatchMyConsentRequest|null $patchMyConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\MyConsentRequestResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1MeConsentRequestsConsentRequestIdPatchWithHttpInfo($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdPatchWithHttpInfo($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'][0])
     {
-        $request = $this->v1MeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -505,20 +505,20 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdPatchAsync
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdPatchAsync
      *
      * Patch my consent request.
      *
      * @param  string $consentRequestId  (required)
      * @param  \SaltoKS\Model\PatchMyConsentRequest|null $patchMyConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsConsentRequestIdPatchAsync($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdPatchAsync($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'][0])
     {
-        return $this->v1MeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo($consentRequestId, $patchMyConsentRequest, $contentType)
+        return $this->v1EnrollmentMeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo($consentRequestId, $patchMyConsentRequest, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -527,21 +527,21 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo
      *
      * Patch my consent request.
      *
      * @param  string $consentRequestId  (required)
      * @param  \SaltoKS\Model\PatchMyConsentRequest|null $patchMyConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdPatchAsyncWithHttpInfo($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'][0])
     {
         $returnType = '\SaltoKS\Model\MyConsentRequestResponse';
-        $request = $this->v1MeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -580,28 +580,28 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1MeConsentRequestsConsentRequestIdPatch'
+     * Create request for operation 'v1EnrollmentMeConsentRequestsConsentRequestIdPatch'
      *
      * @param  string $consentRequestId  (required)
      * @param  \SaltoKS\Model\PatchMyConsentRequest|null $patchMyConsentRequest  (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1MeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1MeConsentRequestsConsentRequestIdPatch'][0])
+    public function v1EnrollmentMeConsentRequestsConsentRequestIdPatchRequest($consentRequestId, $patchMyConsentRequest = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsConsentRequestIdPatch'][0])
     {
 
         // verify the required parameter 'consentRequestId' is set
         if ($consentRequestId === null || (is_array($consentRequestId) && count($consentRequestId) === 0)) {
             throw new \InvalidArgumentException(
-                'Missing the required parameter $consentRequestId when calling v1MeConsentRequestsConsentRequestIdPatch'
+                'Missing the required parameter $consentRequestId when calling v1EnrollmentMeConsentRequestsConsentRequestIdPatch'
             );
         }
 
 
 
-        $resourcePath = '/v1/me/consentRequests/{consentRequestId}';
+        $resourcePath = '/v1/enrollment/me/consentRequests/{consentRequestId}';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];
@@ -685,7 +685,7 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsGet
+     * Operation v1EnrollmentMeConsentRequestsGet
      *
      * Get my consent requests.
      *
@@ -694,20 +694,20 @@ class MyConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return \SaltoKS\Model\MyConsentRequestResponsePagedResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails
      */
-    public function v1MeConsentRequestsGet($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1MeConsentRequestsGet'][0])
+    public function v1EnrollmentMeConsentRequestsGet($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsGet'][0])
     {
-        list($response) = $this->v1MeConsentRequestsGetWithHttpInfo($filter, $orderby, $skip, $top, $count, $contentType);
+        list($response) = $this->v1EnrollmentMeConsentRequestsGetWithHttpInfo($filter, $orderby, $skip, $top, $count, $contentType);
         return $response;
     }
 
     /**
-     * Operation v1MeConsentRequestsGetWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsGetWithHttpInfo
      *
      * Get my consent requests.
      *
@@ -716,15 +716,15 @@ class MyConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \SaltoKS\ApiException on non-2xx response or if the response body is not in the expected format
      * @throws \InvalidArgumentException
      * @return array of \SaltoKS\Model\MyConsentRequestResponsePagedResponse|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails|\SaltoKS\Model\ProblemDetails, HTTP status code, HTTP response headers (array of strings)
      */
-    public function v1MeConsentRequestsGetWithHttpInfo($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1MeConsentRequestsGet'][0])
+    public function v1EnrollmentMeConsentRequestsGetWithHttpInfo($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsGet'][0])
     {
-        $request = $this->v1MeConsentRequestsGetRequest($filter, $orderby, $skip, $top, $count, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsGetRequest($filter, $orderby, $skip, $top, $count, $contentType);
 
         try {
             $options = $this->createHttpClientOption();
@@ -838,7 +838,7 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsGetAsync
+     * Operation v1EnrollmentMeConsentRequestsGetAsync
      *
      * Get my consent requests.
      *
@@ -847,14 +847,14 @@ class MyConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsGetAsync($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1MeConsentRequestsGet'][0])
+    public function v1EnrollmentMeConsentRequestsGetAsync($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsGet'][0])
     {
-        return $this->v1MeConsentRequestsGetAsyncWithHttpInfo($filter, $orderby, $skip, $top, $count, $contentType)
+        return $this->v1EnrollmentMeConsentRequestsGetAsyncWithHttpInfo($filter, $orderby, $skip, $top, $count, $contentType)
             ->then(
                 function ($response) {
                     return $response[0];
@@ -863,7 +863,7 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Operation v1MeConsentRequestsGetAsyncWithHttpInfo
+     * Operation v1EnrollmentMeConsentRequestsGetAsyncWithHttpInfo
      *
      * Get my consent requests.
      *
@@ -872,15 +872,15 @@ class MyConsentRequestsApi
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Promise\PromiseInterface
      */
-    public function v1MeConsentRequestsGetAsyncWithHttpInfo($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1MeConsentRequestsGet'][0])
+    public function v1EnrollmentMeConsentRequestsGetAsyncWithHttpInfo($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsGet'][0])
     {
         $returnType = '\SaltoKS\Model\MyConsentRequestResponsePagedResponse';
-        $request = $this->v1MeConsentRequestsGetRequest($filter, $orderby, $skip, $top, $count, $contentType);
+        $request = $this->v1EnrollmentMeConsentRequestsGetRequest($filter, $orderby, $skip, $top, $count, $contentType);
 
         return $this->client
             ->sendAsync($request, $this->createHttpClientOption())
@@ -919,19 +919,19 @@ class MyConsentRequestsApi
     }
 
     /**
-     * Create request for operation 'v1MeConsentRequestsGet'
+     * Create request for operation 'v1EnrollmentMeConsentRequestsGet'
      *
      * @param  string|null $filter Filter the results using OData syntax. (optional)
      * @param  string|null $orderby Order the results using OData syntax. (optional)
      * @param  int|null $skip The number of results to skip. (optional)
      * @param  int|null $top The number of results to return. (optional)
      * @param  bool|null $count Counts the total number of results. (optional)
-     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1MeConsentRequestsGet'] to see the possible values for this operation
+     * @param  string $contentType The value for the Content-Type header. Check self::contentTypes['v1EnrollmentMeConsentRequestsGet'] to see the possible values for this operation
      *
      * @throws \InvalidArgumentException
      * @return \GuzzleHttp\Psr7\Request
      */
-    public function v1MeConsentRequestsGetRequest($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1MeConsentRequestsGet'][0])
+    public function v1EnrollmentMeConsentRequestsGetRequest($filter = null, $orderby = null, $skip = null, $top = null, $count = null, string $contentType = self::contentTypes['v1EnrollmentMeConsentRequestsGet'][0])
     {
 
 
@@ -940,7 +940,7 @@ class MyConsentRequestsApi
 
 
 
-        $resourcePath = '/v1/me/consentRequests';
+        $resourcePath = '/v1/enrollment/me/consentRequests';
         $formParams = [];
         $queryParams = [];
         $headerParams = [];

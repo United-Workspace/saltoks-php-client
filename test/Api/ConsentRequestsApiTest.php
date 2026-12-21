@@ -73,36 +73,36 @@ class ConsentRequestsApiTest extends TestCase
     }
 
     /**
-     * Test case for v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet
+     * Test case for v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet
      *
      * Gets consent requests of specific type.
      *
      */
-    public function testV1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()
+    public function testV1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsGet()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete
+     * Test case for v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete
      *
      * Deletes consent request.
      *
      */
-    public function testV1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()
+    public function testV1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsIdDelete()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for v1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost
+     * Test case for v1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost
      *
      * Creates consent request.
      *
      */
-    public function testV1TenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()
+    public function testV1EnrollmentTenantsTenantIdApplicationsApplicationIdTypeConsentRequestsPost()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

@@ -73,36 +73,36 @@ class MyConsentRequestsApiTest extends TestCase
     }
 
     /**
-     * Test case for v1MeConsentRequestsConsentRequestIdDelete
+     * Test case for v1EnrollmentMeConsentRequestsConsentRequestIdDelete
      *
      * Delete my consent request..
      *
      */
-    public function testV1MeConsentRequestsConsentRequestIdDelete()
+    public function testV1EnrollmentMeConsentRequestsConsentRequestIdDelete()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for v1MeConsentRequestsConsentRequestIdPatch
+     * Test case for v1EnrollmentMeConsentRequestsConsentRequestIdPatch
      *
      * Patch my consent request..
      *
      */
-    public function testV1MeConsentRequestsConsentRequestIdPatch()
+    public function testV1EnrollmentMeConsentRequestsConsentRequestIdPatch()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
 
     /**
-     * Test case for v1MeConsentRequestsGet
+     * Test case for v1EnrollmentMeConsentRequestsGet
      *
      * Get my consent requests..
      *
      */
-    public function testV1MeConsentRequestsGet()
+    public function testV1EnrollmentMeConsentRequestsGet()
     {
         // TODO: implement
         self::markTestIncomplete('Not implemented');

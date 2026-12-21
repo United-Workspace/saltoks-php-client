@@ -64,6 +64,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => 'string',
         'clientId' => 'string',
         'virtualId' => 'string',
+        'externalId' => 'string',
         'type' => '\SaltoKS\Model\ProfileType',
         'firstName' => 'string',
         'lastName' => 'string',
@@ -86,6 +87,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => 'uuid',
         'clientId' => 'uuid',
         'virtualId' => null,
+        'externalId' => null,
         'type' => null,
         'firstName' => null,
         'lastName' => null,
@@ -106,6 +108,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => true,
         'clientId' => true,
         'virtualId' => true,
+        'externalId' => true,
         'type' => false,
         'firstName' => true,
         'lastName' => true,
@@ -206,6 +209,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => 'identityId',
         'clientId' => 'clientId',
         'virtualId' => 'virtualId',
+        'externalId' => 'externalId',
         'type' => 'type',
         'firstName' => 'firstName',
         'lastName' => 'lastName',
@@ -226,6 +230,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => 'setIdentityId',
         'clientId' => 'setClientId',
         'virtualId' => 'setVirtualId',
+        'externalId' => 'setExternalId',
         'type' => 'setType',
         'firstName' => 'setFirstName',
         'lastName' => 'setLastName',
@@ -246,6 +251,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         'identityId' => 'getIdentityId',
         'clientId' => 'getClientId',
         'virtualId' => 'getVirtualId',
+        'externalId' => 'getExternalId',
         'type' => 'getType',
         'firstName' => 'getFirstName',
         'lastName' => 'getLastName',
@@ -317,6 +323,7 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
         $this->setIfExists('identityId', $data ?? [], null);
         $this->setIfExists('clientId', $data ?? [], null);
         $this->setIfExists('virtualId', $data ?? [], null);
+        $this->setIfExists('externalId', $data ?? [], null);
         $this->setIfExists('type', $data ?? [], null);
         $this->setIfExists('firstName', $data ?? [], null);
         $this->setIfExists('lastName', $data ?? [], null);
@@ -520,6 +527,40 @@ class TenantProfileResponse implements ModelInterface, ArrayAccess, \JsonSeriali
             }
         }
         $this->container['virtualId'] = $virtualId;
+
+        return $this;
+    }
+
+    /**
+     * Gets externalId
+     *
+     * @return string|null
+     */
+    public function getExternalId()
+    {
+        return $this->container['externalId'];
+    }
+
+    /**
+     * Sets externalId
+     *
+     * @param string|null $externalId Id of the profile in an external system, unique per tenant
+     *
+     * @return self
+     */
+    public function setExternalId($externalId)
+    {
+        if (is_null($externalId)) {
+            array_push($this->openAPINullablesSetToNull, 'externalId');
+        } else {
+            $nullablesSetToNull = $this->getOpenAPINullablesSetToNull();
+            $index = array_search('externalId', $nullablesSetToNull);
+            if ($index !== FALSE) {
+                unset($nullablesSetToNull[$index]);
+                $this->setOpenAPINullablesSetToNull($nullablesSetToNull);
+            }
+        }
+        $this->container['externalId'] = $externalId;
 
         return $this;
     }

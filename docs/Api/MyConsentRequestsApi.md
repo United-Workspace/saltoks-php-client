@@ -4,15 +4,15 @@ All URIs are relative to http://localhost, except if the operation defines anoth
 
 | Method | HTTP request | Description |
 | ------------- | ------------- | ------------- |
-| [**v1MeConsentRequestsConsentRequestIdDelete()**](MyConsentRequestsApi.md#v1MeConsentRequestsConsentRequestIdDelete) | **DELETE** /v1/me/consentRequests/{consentRequestId} | Delete my consent request. |
-| [**v1MeConsentRequestsConsentRequestIdPatch()**](MyConsentRequestsApi.md#v1MeConsentRequestsConsentRequestIdPatch) | **PATCH** /v1/me/consentRequests/{consentRequestId} | Patch my consent request. |
-| [**v1MeConsentRequestsGet()**](MyConsentRequestsApi.md#v1MeConsentRequestsGet) | **GET** /v1/me/consentRequests | Get my consent requests. |
+| [**v1EnrollmentMeConsentRequestsConsentRequestIdDelete()**](MyConsentRequestsApi.md#v1EnrollmentMeConsentRequestsConsentRequestIdDelete) | **DELETE** /v1/enrollment/me/consentRequests/{consentRequestId} | Delete my consent request. |
+| [**v1EnrollmentMeConsentRequestsConsentRequestIdPatch()**](MyConsentRequestsApi.md#v1EnrollmentMeConsentRequestsConsentRequestIdPatch) | **PATCH** /v1/enrollment/me/consentRequests/{consentRequestId} | Patch my consent request. |
+| [**v1EnrollmentMeConsentRequestsGet()**](MyConsentRequestsApi.md#v1EnrollmentMeConsentRequestsGet) | **GET** /v1/enrollment/me/consentRequests | Get my consent requests. |
 
 
-## `v1MeConsentRequestsConsentRequestIdDelete()`
+## `v1EnrollmentMeConsentRequestsConsentRequestIdDelete()`
 
 ```php
-v1MeConsentRequestsConsentRequestIdDelete($consentRequestId)
+v1EnrollmentMeConsentRequestsConsentRequestIdDelete($consentRequestId)
 ```
 
 Delete my consent request.
@@ -37,9 +37,9 @@ $apiInstance = new SaltoKS\Api\MyConsentRequestsApi(
 $consentRequestId = 'consentRequestId_example'; // string | 
 
 try {
-    $apiInstance->v1MeConsentRequestsConsentRequestIdDelete($consentRequestId);
+    $apiInstance->v1EnrollmentMeConsentRequestsConsentRequestIdDelete($consentRequestId);
 } catch (Exception $e) {
-    echo 'Exception when calling MyConsentRequestsApi->v1MeConsentRequestsConsentRequestIdDelete: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling MyConsentRequestsApi->v1EnrollmentMeConsentRequestsConsentRequestIdDelete: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -66,10 +66,10 @@ void (empty response body)
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `v1MeConsentRequestsConsentRequestIdPatch()`
+## `v1EnrollmentMeConsentRequestsConsentRequestIdPatch()`
 
 ```php
-v1MeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest): \SaltoKS\Model\MyConsentRequestResponse
+v1EnrollmentMeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest): \SaltoKS\Model\MyConsentRequestResponse
 ```
 
 Patch my consent request.
@@ -95,10 +95,10 @@ $consentRequestId = 'consentRequestId_example'; // string |
 $patchMyConsentRequest = new \SaltoKS\Model\PatchMyConsentRequest(); // \SaltoKS\Model\PatchMyConsentRequest | 
 
 try {
-    $result = $apiInstance->v1MeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest);
+    $result = $apiInstance->v1EnrollmentMeConsentRequestsConsentRequestIdPatch($consentRequestId, $patchMyConsentRequest);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling MyConsentRequestsApi->v1MeConsentRequestsConsentRequestIdPatch: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling MyConsentRequestsApi->v1EnrollmentMeConsentRequestsConsentRequestIdPatch: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
@@ -126,10 +126,10 @@ try {
 [[Back to Model list]](../../README.md#models)
 [[Back to README]](../../README.md)
 
-## `v1MeConsentRequestsGet()`
+## `v1EnrollmentMeConsentRequestsGet()`
 
 ```php
-v1MeConsentRequestsGet($filter, $orderby, $skip, $top, $count): \SaltoKS\Model\MyConsentRequestResponsePagedResponse
+v1EnrollmentMeConsentRequestsGet($filter, $orderby, $skip, $top, $count): \SaltoKS\Model\MyConsentRequestResponsePagedResponse
 ```
 
 Get my consent requests.
@@ -158,10 +158,10 @@ $top = 56; // int | The number of results to return.
 $count = True; // bool | Counts the total number of results.
 
 try {
-    $result = $apiInstance->v1MeConsentRequestsGet($filter, $orderby, $skip, $top, $count);
+    $result = $apiInstance->v1EnrollmentMeConsentRequestsGet($filter, $orderby, $skip, $top, $count);
     print_r($result);
 } catch (Exception $e) {
-    echo 'Exception when calling MyConsentRequestsApi->v1MeConsentRequestsGet: ', $e->getMessage(), PHP_EOL;
+    echo 'Exception when calling MyConsentRequestsApi->v1EnrollmentMeConsentRequestsGet: ', $e->getMessage(), PHP_EOL;
 }
 ```
 
