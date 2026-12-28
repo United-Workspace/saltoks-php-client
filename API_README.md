@@ -448,6 +448,8 @@ Class | Method | HTTP request | Description
 - [ManagedSiteResponse](docs/Model/ManagedSiteResponse.md)
 - [MeLocksResponse](docs/Model/MeLocksResponse.md)
 - [MeLocksResponsePagedResponse](docs/Model/MeLocksResponsePagedResponse.md)
+- [MeLocksSiteResponse](docs/Model/MeLocksSiteResponse.md)
+- [MeLocksSiteUserResponse](docs/Model/MeLocksSiteUserResponse.md)
 - [MeResponse](docs/Model/MeResponse.md)
 - [MeSiteProfileResponse](docs/Model/MeSiteProfileResponse.md)
 - [MetadataResponse](docs/Model/MetadataResponse.md)
