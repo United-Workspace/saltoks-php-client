@@ -7911,7 +7911,7 @@
           "LicensePlates"
         ],
         "summary": "[Feature Validation] Creates a license plate credential for a site user.",
-        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE\n- Accessible: LICENSE_PLATE_MANAGE_OWN\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.\n            \nMake sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
+        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.\n            \nMake sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
             "name": "site_id",
@@ -8011,7 +8011,7 @@
           "LicensePlates"
         ],
         "summary": "Deletes a license plate credential for a site user.",
-        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE\n- Accessible: LICENSE_PLATE_MANAGE_OWN",
+        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE",
         "parameters": [
           {
             "name": "site_id",
@@ -8102,7 +8102,7 @@
           "LicensePlates"
         ],
         "summary": "[Feature Validation] Updates a license plate credential for a site user.",
-        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE\n- Accessible: LICENSE_PLATE_MANAGE_OWN\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.\n            \nMake sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
+        "description": "### Permission authorization\n- Required: LICENSE_PLATE_MANAGE\n            \n### Subscription Feature validation\nThis endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.\n            \nMake sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.\n            \nFor more information, contact your local Salto representative.",
         "parameters": [
           {
             "name": "site_id",
@@ -25847,6 +25847,12 @@
           "online": {
             "type": "boolean",
             "description": "Indicates if the lock is online"
+          },
+          "site_user": {
+            "$ref": "#/components/schemas/MeLocksSiteUserResponse"
+          },
+          "site": {
+            "$ref": "#/components/schemas/MeLocksSiteResponse"
           }
         },
         "additionalProperties": false
@@ -25869,6 +25875,39 @@
             "type": "integer",
             "format": "int64",
             "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MeLocksSiteResponse": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "ID of the site",
+            "format": "uuid"
+          },
+          "customer_reference": {
+            "type": "string",
+            "description": "Customer reference of the site",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "MeLocksSiteUserResponse": {
+        "type": "object",
+        "properties": {
+          "subscription_state": {
+            "$ref": "#/components/schemas/UserSubscriptionState"
+          },
+          "blocked": {
+            "type": "boolean",
+            "description": "Indicates if the site user is blocked"
+          },
+          "remote_access": {
+            "type": "boolean",
+            "description": "If the user has remote access to the lock"
           }
         },
         "additionalProperties": false

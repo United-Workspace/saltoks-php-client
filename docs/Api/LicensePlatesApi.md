@@ -17,7 +17,7 @@ v12SitesSiteIdUsersSiteUserIdLicensePlatesLicensePlaceIdDelete($siteId, $siteUse
 
 Deletes a license plate credential for a site user.
 
-### Permission authorization - Required: LICENSE_PLATE_MANAGE - Accessible: LICENSE_PLATE_MANAGE_OWN
+### Permission authorization - Required: LICENSE_PLATE_MANAGE
 
 ### Example
 
@@ -80,7 +80,7 @@ v12SitesSiteIdUsersSiteUserIdLicensePlatesLicensePlaceIdPatch($siteId, $siteUser
 
 [Feature Validation] Updates a license plate credential for a site user.
 
-### Permission authorization - Required: LICENSE_PLATE_MANAGE - Accessible: LICENSE_PLATE_MANAGE_OWN              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.              Make sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.              For more information, contact your local Salto representative.
+### Permission authorization - Required: LICENSE_PLATE_MANAGE              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.              Make sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.              For more information, contact your local Salto representative.
 
 ### Example
 
@@ -146,7 +146,7 @@ v12SitesSiteIdUsersSiteUserIdLicensePlatesPost($siteId, $siteUserId, $postLicens
 
 [Feature Validation] Creates a license plate credential for a site user.
 
-### Permission authorization - Required: LICENSE_PLATE_MANAGE - Accessible: LICENSE_PLATE_MANAGE_OWN              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.              Make sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.              For more information, contact your local Salto representative.
+### Permission authorization - Required: LICENSE_PLATE_MANAGE              ### Subscription Feature validation This endpoint includes feature-level validation. API calls to this endpoint are only allowed when the site subscription includes the License Plate feature.              Make sure to verify beforehand that the subscription package contains the required License Plate feature for this endpoint.              For more information, contact your local Salto representative.
 
 ### Example
 

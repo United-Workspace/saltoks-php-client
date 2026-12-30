@@ -63,7 +63,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => 'string',
         'lockedState' => '\SaltoKS\Model\LockState',
         'lockType' => '\SaltoKS\Model\LockType',
-        'online' => 'bool'
+        'online' => 'bool',
+        'siteUser' => '\SaltoKS\Model\MeLocksSiteUserResponse',
+        'site' => '\SaltoKS\Model\MeLocksSiteResponse'
     ];
 
     /**
@@ -79,7 +81,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => null,
         'lockedState' => null,
         'lockType' => null,
-        'online' => null
+        'online' => null,
+        'siteUser' => null,
+        'site' => null
     ];
 
     /**
@@ -93,7 +97,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => true,
         'lockedState' => false,
         'lockType' => false,
-        'online' => false
+        'online' => false,
+        'siteUser' => false,
+        'site' => false
     ];
 
     /**
@@ -187,7 +193,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => 'mac',
         'lockedState' => 'locked_state',
         'lockType' => 'lock_type',
-        'online' => 'online'
+        'online' => 'online',
+        'siteUser' => 'site_user',
+        'site' => 'site'
     ];
 
     /**
@@ -201,7 +209,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => 'setMac',
         'lockedState' => 'setLockedState',
         'lockType' => 'setLockType',
-        'online' => 'setOnline'
+        'online' => 'setOnline',
+        'siteUser' => 'setSiteUser',
+        'site' => 'setSite'
     ];
 
     /**
@@ -215,7 +225,9 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         'mac' => 'getMac',
         'lockedState' => 'getLockedState',
         'lockType' => 'getLockType',
-        'online' => 'getOnline'
+        'online' => 'getOnline',
+        'siteUser' => 'getSiteUser',
+        'site' => 'getSite'
     ];
 
     /**
@@ -281,6 +293,8 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
         $this->setIfExists('lockedState', $data ?? [], null);
         $this->setIfExists('lockType', $data ?? [], null);
         $this->setIfExists('online', $data ?? [], null);
+        $this->setIfExists('siteUser', $data ?? [], null);
+        $this->setIfExists('site', $data ?? [], null);
     }
 
     /**
@@ -497,6 +511,60 @@ class MeLocksResponse implements ModelInterface, ArrayAccess, \JsonSerializable
             throw new \InvalidArgumentException('non-nullable online cannot be null');
         }
         $this->container['online'] = $online;
+
+        return $this;
+    }
+
+    /**
+     * Gets siteUser
+     *
+     * @return \SaltoKS\Model\MeLocksSiteUserResponse|null
+     */
+    public function getSiteUser()
+    {
+        return $this->container['siteUser'];
+    }
+
+    /**
+     * Sets siteUser
+     *
+     * @param \SaltoKS\Model\MeLocksSiteUserResponse|null $siteUser siteUser
+     *
+     * @return self
+     */
+    public function setSiteUser($siteUser)
+    {
+        if (is_null($siteUser)) {
+            throw new \InvalidArgumentException('non-nullable siteUser cannot be null');
+        }
+        $this->container['siteUser'] = $siteUser;
+
+        return $this;
+    }
+
+    /**
+     * Gets site
+     *
+     * @return \SaltoKS\Model\MeLocksSiteResponse|null
+     */
+    public function getSite()
+    {
+        return $this->container['site'];
+    }
+
+    /**
+     * Sets site
+     *
+     * @param \SaltoKS\Model\MeLocksSiteResponse|null $site site
+     *
+     * @return self
+     */
+    public function setSite($site)
+    {
+        if (is_null($site)) {
+            throw new \InvalidArgumentException('non-nullable site cannot be null');
+        }
+        $this->container['site'] = $site;
 
         return $this;
     }

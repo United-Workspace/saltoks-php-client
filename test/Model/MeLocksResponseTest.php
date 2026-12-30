@@ -133,4 +133,22 @@ class MeLocksResponseTest extends TestCase
         // TODO: implement
         self::markTestIncomplete('Not implemented');
     }
+
+    /**
+     * Test attribute "siteUser"
+     */
+    public function testPropertySiteUser()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
+
+    /**
+     * Test attribute "site"
+     */
+    public function testPropertySite()
+    {
+        // TODO: implement
+        self::markTestIncomplete('Not implemented');
+    }
 }
